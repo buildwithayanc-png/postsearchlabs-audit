@@ -219,6 +219,10 @@ section{padding:80px 0}
 .founder__av{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;font:800 20px/1 var(--display)}
 .founder p{color:#3D3D3D}
 .founder b{color:var(--ink)}
+.founder__links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.founder__links a{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 14px/1 var(--body);text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
+.founder__links a:hover{border-color:#CFCFCF;background:var(--soft);transform:translateY(-1px)}
+.founder__links svg{width:16px;height:16px;flex:none}
 
 /* FAQ */
 .faq{max-width:780px;margin:0 auto}
@@ -403,6 +407,7 @@ section{padding:80px 0}
   .form,.report{padding:20px}
   .head p,.split .copy>p{font-size:16.5px}
   .cmp__r{grid-template-columns:112px 1fr 50px;gap:9px;font-size:13px}
+  .founder{flex-direction:column;align-items:flex-start;gap:14px;padding:20px}
   .sticky{display:flex}
   .foot{padding-bottom:76px}
   .foot__main{grid-template-columns:1fr 1fr;gap:28px;padding:44px 0 32px}
@@ -716,7 +721,13 @@ section{padding:80px 0}
       </div>
       <div class="founder">
         <span class="founder__av" aria-hidden="true">AC</span>
-        <p><b>Built by PostSearchLabs, founded by Ayan Chakraborty.</b> We started PostSearchLabs to give startups an honest view of how AI talks about them, and a clear plan to change it.</p>
+        <div>
+          <p><b>Built by PostSearchLabs, founded by Ayan Chakraborty.</b> We started PostSearchLabs to give startups an honest view of how AI talks about them, and a clear plan to change it.</p>
+          <div class="founder__links">
+            <a href="https://x.com/Heyayanc" target="_blank" rel="noopener" aria-label="Ayan Chakraborty on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@Heyayanc</a>
+            <a href="https://www.linkedin.com/in/ayan-chakraborty-417724405/" target="_blank" rel="noopener" aria-label="Ayan Chakraborty on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
