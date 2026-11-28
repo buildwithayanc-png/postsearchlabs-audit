@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>₹99 AI Visibility Audit for Startups | PostSearchLabs</title>
+<meta name="description" content="Find out if ChatGPT, Gemini, Perplexity and Google AI recommend your startup or your competitors. Founder-reviewed AI visibility audit for ₹99, delivered in 48 hours.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Is ChatGPT recommending your startup, or your competitor?">
+<meta property="og:description" content="AI visibility audit for startups. ₹99, delivered in 48 hours.">
+<meta property="og:image" content="og-image.png">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fustat:wght@600;700;800&family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#FFFFFF; --soft:#FAF7F5; --ink:#0A0A0A; --muted:#5E5E5E; --line:#EAEAEA;
+  --accent:#F2542D; --accent-ink:#C93A17; --glow:#FFE3D6; --btn:#0A0A0A; --btn-hover:#262626;
+  --ok:#137A3E; --err:#B42318;
+  --display:"Fustat","Geist","Helvetica Neue",Arial,sans-serif;
+  --body:"Geist","Helvetica Neue",Arial,sans-serif;
+  --r:16px; --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img,video,iframe{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em;margin:0}
+p{margin:0}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--accent-ink)}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hl{color:var(--accent)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--btn);color:#fff;font:600 16px/1 var(--body);text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--btn-hover)}
+.btn:active{transform:translateY(1px)}
+.btn--accent{background:var(--accent)}
+.btn--accent:hover{background:var(--accent-ink)}
+.btn--sm{min-height:40px;padding:0 18px;font-size:14px}
+.btn[disabled]{opacity:.6;cursor:progress}
+.btn .price{display:inline-block;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.16);font-size:14px}
+
+/* Header */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.is-scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 21px/1 var(--display);letter-spacing:-.02em}
+.brand img{width:26px;height:26px}
+.wm{font-weight:inherit}
+.brand .wm span{color:var(--accent)}
+
+/* Hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:48px 0 64px;text-align:center}
+.hero::before{content:"";position:absolute;z-index:-1;left:50%;top:-160px;width:1100px;height:640px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--glow),rgba(255,227,214,0));pointer-events:none}
+.hero h1{font-size:clamp(34px,6vw,64px);max-width:15ch;margin:18px auto 0}
+.hero .lede{max-width:60ch;margin:18px auto 0;color:var(--muted);font-size:clamp(16px,2.2vw,19px)}
+.video{position:relative;max-width:920px;margin:36px auto 0;border-radius:20px;overflow:hidden;background:#111;aspect-ratio:16/9;box-shadow:0 30px 80px -30px rgba(10,10,10,.45),0 0 0 1px rgba(10,10,10,.06)}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video__face{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:#141414 center/cover no-repeat;color:#fff}
+.video__face::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55))}
+.video__play{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 12px rgba(242,84,45,.25);transition:transform .2s}
+.video__face:hover .video__play{transform:translate(-50%,-50%) scale(1.06)}
+.video__play svg{width:30px;height:30px;margin-left:5px}
+.video__meta{position:absolute;z-index:1;left:20px;bottom:16px;right:20px;display:flex;justify-content:space-between;gap:12px;font:500 14px/1.3 var(--body);text-align:left}
+.video__meta span:last-child{flex:none;white-space:nowrap}
+.video__empty{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;color:#bdbdbd;font-size:15px;background:radial-gradient(closest-side,#2a1a14,#141414)}
+.video__empty strong{color:#fff;font:700 20px/1.2 var(--display)}
+.hero__cta{margin-top:32px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hero__note{font-size:14px;color:var(--muted)}
+.engines{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:28px auto 0;max-width:720px}
+.engines span{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font:500 14px/1 var(--body)}
+
+/* Sections */
+section{padding:72px 0}
+.soft{background:var(--soft)}
+.head{max-width:720px;margin:0 auto 40px;text-align:center}
+.head h2{font-size:clamp(28px,4.4vw,44px);margin-top:14px}
+.head p{margin-top:14px;color:var(--muted);font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{padding:28px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.stat b{display:block;font:800 clamp(40px,6vw,56px)/1 var(--display);color:var(--accent);letter-spacing:-.03em}
+.stat p{margin-top:12px;color:var(--muted)}
+.src{margin-top:18px;text-align:center;font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{padding:28px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.card .n{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--glow);color:var(--accent-ink);font:800 16px/1 var(--display)}
+.card h3{margin-top:16px;font-size:21px}
+.card p{margin-top:8px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{position:relative;padding:28px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.step::before{counter-increment:s;content:"0" counter(s);font:800 14px/1 var(--display);color:var(--accent)}
+.step h3{margin-top:14px;font-size:20px}
+.step p{margin-top:8px;color:var(--muted)}
+
+/* Order form */
+.order{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+.order__pitch h2{font-size:clamp(28px,4.4vw,44px);margin-top:14px}
+.order__pitch>p{margin-top:14px;color:var(--muted);font-size:17px}
+.priceTag{display:flex;align-items:baseline;gap:10px;margin-top:24px}
+.priceTag b{font:800 56px/1 var(--display);letter-spacing:-.03em}
+.priceTag span{color:var(--muted)}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.ticks li{position:relative;padding-left:32px}
+.ticks li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.form{padding:28px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 24px 60px -36px rgba(10,10,10,.35)}
+.form h3{font-size:22px}
+.form .sub{margin-top:6px;color:var(--muted);font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:6px;margin-top:16px}
+.field label{font:600 14px/1.2 var(--body)}
+.field label em{font-style:normal;font-weight:400;color:var(--muted)}
+.field input,.field select{width:100%;min-height:48px;padding:0 14px;border:1px solid #D6D6D6;border-radius:12px;background:#fff;color:var(--ink);font:16px var(--body);appearance:none;-webkit-appearance:none}
+.field select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235E5E5E' stroke-width='1.6'/%3E%3C/svg%3E") right 14px center/12px no-repeat;padding-right:36px}
+.field input:focus,.field select:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(242,84,45,.2)}
+.field [aria-invalid="true"]{border-color:var(--err)}
+.phone{display:flex}
+.phone span{display:grid;place-items:center;padding:0 12px;border:1px solid #D6D6D6;border-right:0;border-radius:12px 0 0 12px;background:var(--soft);font-weight:500}
+.phone input{border-radius:0 12px 12px 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form .btn{width:100%;margin-top:22px}
+.err{min-height:20px;margin-top:12px;color:var(--err);font-size:14px}
+.secure{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;color:var(--muted);font-size:13px;text-align:center}
+.legal{margin-top:10px;color:var(--muted);font-size:12.5px;text-align:center}
+.done{display:none;text-align:center;padding:12px 0}
+.done.is-on{display:block}
+.done .ico{display:grid;place-items:center;width:64px;height:64px;margin:0 auto;border-radius:50%;background:#E7F6EC;color:var(--ok)}
+.done h3{margin-top:16px;font-size:24px}
+.done p{margin-top:10px;color:var(--muted)}
+
+/* FAQ */
+.faq{max-width:760px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;gap:16px;padding:20px 0;cursor:pointer;list-style:none;font:700 18px/1.35 var(--display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font:400 26px/1 var(--body);color:var(--accent);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 20px;color:var(--muted)}
+
+/* Final band + footer */
+.band{padding:72px 0;background:var(--ink);color:#FAFAFA;text-align:center}
+.band h2{font-size:clamp(28px,4.4vw,44px);max-width:20ch;margin:0 auto}
+.band p{margin:14px auto 0;max-width:52ch;color:#A3A3A3}
+.band .btn{margin-top:28px}
+footer{padding:28px 0 96px;border-top:1px solid #1f1f1f;background:var(--ink);color:#A3A3A3;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+footer .brand{color:#FAFAFA;font-size:18px}
+footer .brand .wm span{color:#FF8A65}
+footer nav{display:flex;flex-wrap:wrap;gap:18px}
+footer nav a{text-decoration:none}
+footer nav a:hover{color:#fff}
+
+/* Sticky CTA on phones */
+.sticky{position:fixed;z-index:30;left:12px;right:12px;bottom:12px;display:none;transform:translateY(140%);transition:transform .3s}
+.sticky.is-on{transform:none}
+.sticky .btn{width:100%;box-shadow:0 12px 30px -10px rgba(10,10,10,.5)}
+
+@media (max-width:900px){
+  .order{grid-template-columns:1fr;gap:28px}
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  section{padding:56px 0}
+  .hero{padding:28px 0 48px}
+  .stats,.cards{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr;gap:0}
+  .top .btn{display:none}
+  .sticky{display:block}
+  .video{border-radius:14px;margin-left:-4px;margin-right:-4px}
+  .video__play{width:68px;height:68px}
+  .video__meta{font-size:13px;left:14px;right:14px;bottom:12px}
+  .form{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="https://postsearchlabs.com/?utm_source=audit_lp&amp;utm_medium=logo" aria-label="PostSearchLabs: go to the main website">
+      <img src="favicon.svg?v=3" alt="" width="26" height="26"><b class="wm">PostSearch<span>Labs</span></b>
+    </a>
+    <a class="btn btn--sm" href="#order" data-cta="header">Get the audit · ₹99</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO + VIDEO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker">AI visibility audit for startups</span>
+      <h1>Is ChatGPT recommending your startup, or <span class="hl">your competitor?</span></h1>
+      <p class="lede">Your customers now ask AI which product to pick. Watch this short video to see how it decides, then get a founder-reviewed audit of where your startup stands, for just ₹99.</p>
+
+      <div class="video" id="video" aria-label="Video: how AI search decides which startups to recommend"></div>
+
+      <div class="hero__cta">
+        <a class="btn btn--accent" href="#order" data-cta="hero">Get my AI visibility audit <span class="price">₹99</span></a>
+        <p class="hero__note">Report in 48 hours · Takes 1 minute to order</p>
+      </div>
+
+      <div class="engines" aria-label="AI engines we check">
+        <span>ChatGPT</span><span>Gemini</span><span>Perplexity</span><span>Claude</span><span>Google AI Overviews</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY NOW -->
+  <section class="soft">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">Why this matters now</span>
+        <h2>Buyers make the shortlist before they ever visit your site.</h2>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>51%</b><p>of B2B software buyers now start their research in an AI chatbot instead of a search engine.</p></div>
+        <div class="stat"><b>69%</b><p>chose a different vendor than they had planned because of what a chatbot told them.</p></div>
+        <div class="stat"><b>1 in 3</b><p>bought from a vendor they had never heard of before.</p></div>
+      </div>
+      <p class="src">Source: G2, The Answer Economy. Survey of 1,076 B2B software buyers, March 2026.</p>
+    </div>
+  </section>
+
+  <!-- WHAT YOU GET -->
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">What you get for ₹99</span>
+        <h2>A clear picture of how AI sees your startup.</h2>
+        <p>We run the questions your customers actually ask, across every major AI engine, and tell you what to fix first.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><span class="n">1</span><h3>Where you show up</h3><p>Which AI assistants mention your startup today, and exactly how they describe you.</p></div>
+        <div class="card"><span class="n">2</span><h3>Who gets named instead</h3><p>The competitors AI recommends when your product is left out, engine by engine.</p></div>
+        <div class="card"><span class="n">3</span><h3>Your top 3 fixes</h3><p>The few changes most likely to get you onto AI's shortlist, in order of impact.</p></div>
+        <div class="card"><span class="n">4</span><h3>A walkthrough call</h3><p>A short call with our team to go through the report and answer your questions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="soft">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker">How it works</span>
+        <h2>Three steps. About a minute of your time.</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Fill the short form</h3><p>Your name, website and WhatsApp number. That's all we need.</p></div>
+        <div class="step"><h3>Pay ₹99 securely</h3><p>UPI, card or netbanking on a secure payment page.</p></div>
+        <div class="step"><h3>Get your report</h3><p>Your audit lands on email and WhatsApp within 48 hours.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER FORM -->
+  <section id="order">
+    <div class="wrap order">
+      <div class="order__pitch">
+        <span class="kicker">Book your audit</span>
+        <h2>Find out what AI tells your customers about you.</h2>
+        <p>Founder-reviewed, not an automated score. We keep the price low so every serious startup can get one.</p>
+        <div class="priceTag"><b>₹99</b><span>one-time · no subscription</span></div>
+        <ul class="ticks">
+          <li>Checked on ChatGPT, Gemini, Perplexity, Claude and Google AI</li>
+          <li>Competitors that AI recommends instead of you</li>
+          <li>Top 3 fixes, in order of impact</li>
+          <li>Delivered in 48 hours on email and WhatsApp</li>
+        </ul>
+      </div>
+
+      <div class="form" id="formCard">
+        <form id="orderForm" novalidate>
+          <h3>Your details</h3>
+          <p class="sub">Next step: secure payment of ₹99.</p>
+
+          <div class="field">
+            <label for="website">Company website</label>
+            <input id="website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourstartup.com" required maxlength="300">
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label for="full_name">Full name</label>
+              <input id="full_name" name="full_name" type="text" autocomplete="name" placeholder="Your name" required maxlength="120">
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required maxlength="254">
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label for="phone">WhatsApp number</label>
+              <div class="phone"><span>+91</span><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98765 43210" required maxlength="14"></div>
+            </div>
+            <div class="field">
+              <label for="stage">Company stage</label>
+              <select id="stage" name="stage" required>
+                <option value="">Select a stage</option>
+                <option>Idea / pre-launch</option>
+                <option>Bootstrapped</option>
+                <option>Pre-seed</option>
+                <option>Seed</option>
+                <option>Series A or later</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="product">What does your product do? <em>(optional, one line)</em></label>
+            <input id="product" name="product" type="text" placeholder="e.g. Invoicing software for freelancers" maxlength="300">
+          </div>
+          <div class="hp" aria-hidden="true"><label for="company_fax">Leave this empty</label><input id="company_fax" name="company_fax" type="text" tabindex="-1" autocomplete="off"></div>
+
+          <button class="btn btn--accent" type="submit" id="payBtn"><span id="payLabel">Continue to pay ₹99</span> <span aria-hidden="true">→</span></button>
+          <p class="err" id="formErr" role="alert"></p>
+          <p class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure payment · UPI, cards and netbanking</p>
+          <p class="legal">By continuing, you agree to our <a href="https://postsearchlabs.com/terms" target="_blank" rel="noopener">Terms</a> and <a href="https://postsearchlabs.com/privacy" target="_blank" rel="noopener">Privacy policy</a>. We use your details only to deliver your audit.</p>
+        </form>
+
+        <div class="done" id="doneSaved" role="status">
+          <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3>Got your details.</h3>
+          <p id="doneSavedText">We'll send your ₹99 payment link on WhatsApp shortly.</p>
+        </div>
+        <div class="done" id="donePaid" role="status">
+          <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3>Payment received. Thank you!</h3>
+          <p>Your AI visibility audit is on its way. Expect it on email and WhatsApp within 48 hours.</p>
+          <p><a href="https://postsearchlabs.com/?utm_source=audit_lp&amp;utm_medium=thanks">Meanwhile, explore PostSearchLabs →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="soft">
+    <div class="wrap">
+      <div class="head"><span class="kicker">Questions</span><h2>Before you order</h2></div>
+      <div class="faq">
+        <details><summary>What is GEO, or AI search visibility?</summary><p>GEO (generative engine optimisation) means getting AI assistants like ChatGPT, Gemini and Perplexity to mention and recommend your business when people ask for options in your category. It's the next step after SEO.</p></details>
+        <details><summary>Who is this audit for?</summary><p>Startup founders and owners who want to know if AI recommends their product, especially B2B SaaS and AI startups. If customers could ask an AI "what's the best tool for…", this is for you.</p></details>
+        <details><summary>Why ₹99 and not free?</summary><p>Each audit is reviewed by a person, not a bot. A small fee lets us give real time to founders who are serious about it.</p></details>
+        <details><summary>When will I get my report?</summary><p>Within 48 hours of payment, on the email and WhatsApp number you give us.</p></details>
+        <details><summary>What if my payment fails?</summary><p>Your details are saved as soon as you submit the form. If the payment doesn't go through, we'll reach out on WhatsApp with a fresh link.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="band">
+    <div class="wrap">
+      <h2>Don't let AI recommend your competitor by default.</h2>
+      <p>Know where you stand in 48 hours, for less than a cup of coffee.</p>
+      <a class="btn btn--accent" href="#order" data-cta="band">Get my audit <span class="price">₹99</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="https://postsearchlabs.com/?utm_source=audit_lp&amp;utm_medium=footer"><b class="wm">PostSearch<span>Labs</span></b></a>
+    <nav aria-label="Footer">
+      <a href="https://postsearchlabs.com/?utm_source=audit_lp&amp;utm_medium=footer">Main website</a>
+      <a href="https://postsearchlabs.com/privacy" target="_blank" rel="noopener">Privacy</a>
+      <a href="https://postsearchlabs.com/terms" target="_blank" rel="noopener">Terms</a>
+    </nav>
+    <span>© <span id="yr">2026</span> PostSearchLabs</span>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn btn--accent" href="#order" data-cta="sticky">Get my AI audit <span class="price">₹99</span></a></div>
+
+<script>
+/* =====================================================================
+   SETTINGS: fill these in. Everything else works on its own.
+   ===================================================================== */
+var CONFIG = {
+  // Your 3-4 minute video. Paste a YouTube link, a Vimeo link, or a direct .mp4 link.
+  VIDEO_URL: "",
+  // Optional cover image for the video (YouTube links get their thumbnail automatically).
+  VIDEO_POSTER: "",
+  VIDEO_LENGTH: "4 min",
+
+  // Your ₹99 payment link (Razorpay Payment Page, Cashfree, Instamojo, etc.).
+  // In the gateway, set the "redirect after payment" URL to this page with ?paid=1 at the end.
+  // While this is empty, the form still saves the order and tells the visitor you'll send a link on WhatsApp.
+  PAYMENT_URL: "",
+
+  // Ad tracking. Leave empty to switch off.
+  META_PIXEL_ID: "",        // e.g. "1234567890123456"
+  GOOGLE_TAG_ID: "",        // Google Ads "AW-XXXXXXXXX" or GA4 "G-XXXXXXXXXX"
+  GOOGLE_ADS_LEAD_LABEL: "",     // Google Ads conversion label for the form, e.g. "AbCdEfGh123"
+  GOOGLE_ADS_PURCHASE_LABEL: "", // Google Ads conversion label for the ₹99 payment
+
+  // Where orders are saved: Supabase project "agencyos", table "audit_orders".
+  // This public key can only ADD an order. It cannot read, change or delete anything.
+  SUPABASE_URL: "https://jbthimqagqthsoraffyl.supabase.co",
+  SUPABASE_KEY: "sb_publishable_M4MbmkOciErD-UV8A9GSMw_BEWVk7rj",
+  TABLE: "audit_orders",
+  PRICE: 99
+};
+
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var store = {
+    get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  };
+  $("#yr").textContent = new Date().getFullYear();
+
+  /* ---------- Tracking ---------- */
+  function track(name, data) {
+    data = data || {};
+    if (window.fbq) {
+      var std = { ViewContent: 1, Lead: 1, InitiateCheckout: 1, Purchase: 1 };
+      window.fbq(std[name] ? "track" : "trackCustom", name, data);
+    }
+    if (window.gtag) {
+      var map = { Lead: "generate_lead", InitiateCheckout: "begin_checkout", Purchase: "purchase", ViewContent: "video_start" };
+      window.gtag("event", map[name] || name, data);
+      if (CONFIG.GOOGLE_TAG_ID.indexOf("AW-") === 0) {
+        var label = name === "Lead" ? CONFIG.GOOGLE_ADS_LEAD_LABEL : name === "Purchase" ? CONFIG.GOOGLE_ADS_PURCHASE_LABEL : "";
+        if (label) window.gtag("event", "conversion", { send_to: CONFIG.GOOGLE_TAG_ID + "/" + label, value: data.value || 0, currency: "INR" });
+      }
+    }
+  }
+  if (CONFIG.META_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq("init", CONFIG.META_PIXEL_ID);
+    window.fbq("track", "PageView");
+  }
+  if (CONFIG.GOOGLE_TAG_ID) {
+    var g = document.createElement("script");
+    g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(CONFIG.GOOGLE_TAG_ID);
+    document.head.appendChild(g);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", CONFIG.GOOGLE_TAG_ID);
+  }
+
+  /* ---------- UTM / click IDs (kept for the whole visit) ---------- */
+  var params = new URLSearchParams(location.search);
+  var utm = {};
+  try { utm = JSON.parse(store.get("psl_lp_utm") || "{}"); } catch (e) {}
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"].forEach(function (k) {
+    var v = params.get(k); if (v) utm[k] = v.slice(0, 150);
+  });
+  store.set("psl_lp_utm", JSON.stringify(utm));
+
+  /* ---------- Video (loads only when played, so the page stays fast) ---------- */
+  function parseVideo(url) {
+    if (!url) return null;
+    var m = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);
+    if (m) return { type: "youtube", id: m[1], poster: "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg" };
+    m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if (m) return { type: "vimeo", id: m[1] };
+    return { type: "file", src: url };
+  }
+  var box = $("#video"), v = parseVideo(CONFIG.VIDEO_URL);
+  if (!v) {
+    box.innerHTML = '<div class="video__empty"><strong>Your video goes here</strong><span>Add VIDEO_URL in the settings</span></div>';
+  } else {
+    var poster = CONFIG.VIDEO_POSTER || v.poster || "";
+    var face = document.createElement("button");
+    face.className = "video__face"; face.type = "button"; face.setAttribute("aria-label", "Play video");
+    if (poster) face.style.backgroundImage = "url('" + poster.replace(/'/g, "%27") + "')";
+    face.innerHTML = '<span class="video__play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>' +
+      '<span class="video__meta"><span>How AI picks which startups to recommend</span><span>' + CONFIG.VIDEO_LENGTH + '</span></span>';
+    box.appendChild(face);
+    face.addEventListener("click", function () {
+      var el;
+      if (v.type === "youtube") {
+        el = document.createElement("iframe");
+        el.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+      } else if (v.type === "vimeo") {
+        el = document.createElement("iframe");
+        el.src = "https://player.vimeo.com/video/" + v.id + "?autoplay=1&title=0&byline=0&portrait=0";
+      } else {
+        el = document.createElement("video");
+        el.src = v.src; el.controls = true; el.autoplay = true; el.playsInline = true;
+        if (poster) el.poster = poster;
+      }
+      if (el.tagName === "IFRAME") { el.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media"; el.allowFullscreen = true; el.title = "PostSearchLabs video"; }
+      box.replaceChild(el, face);
+      track("ViewContent", { content_name: "LP video" });
+    });
+  }
+
+  /* ---------- Header border + sticky phone CTA ---------- */
+  var top = $("#top"), sticky = $("#sticky"), order = $("#order"), heroCta = $(".hero__cta");
+  var heroGone = false, orderVisible = false;
+  function updSticky() { sticky.classList.toggle("is-on", heroGone && !orderVisible); }
+  addEventListener("scroll", function () { top.classList.toggle("is-scrolled", scrollY > 8); }, { passive: true });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { heroGone = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; updSticky(); }).observe(heroCta);
+    new IntersectionObserver(function (e) { orderVisible = e[0].isIntersecting; updSticky(); }, { threshold: 0.15 }).observe(order);
+  }
+
+  /* ---------- Order form ---------- */
+  var form = $("#orderForm"), btn = $("#payBtn"), label = $("#payLabel"), err = $("#formErr");
+  var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+  function clean(x, max) { return String(x || "").trim().replace(/\s+/g, " ").slice(0, max); }
+  function normSite(x) { x = clean(x, 300); if (x && !/^https?:\/\//i.test(x)) x = "https://" + x; return x; }
+  function fail(msg, el) {
+    err.textContent = msg;
+    form.querySelectorAll("[aria-invalid]").forEach(function (n) { n.removeAttribute("aria-invalid"); });
+    if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); }
+    return false;
+  }
+  function show(id) { form.style.display = "none"; $("#doneSaved").classList.remove("is-on"); $(id).classList.add("is-on"); }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (form.company_fax.value) return; // bot
+    var digits = form.phone.value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
+    var data = {
+      website: normSite(form.website.value),
+      full_name: clean(form.full_name.value, 120),
+      email: clean(form.email.value, 254).toLowerCase(),
+      phone: "+91" + digits,
+      stage: clean(form.stage.value, 80) || null,
+      product: clean(form.product.value, 300) || null,
+      page: clean(location.pathname, 300),
+      referrer: clean(document.referrer, 500) || null,
+      utm: utm
+    };
+    if (!/^https?:\/\/[^\s.]+\.[^\s]{2,}/i.test(data.website)) return fail("Please enter your website, for example yourstartup.com", form.website);
+    if (!data.full_name) return fail("Please enter your name.", form.full_name);
+    if (!EMAIL_RE.test(data.email)) return fail("Please enter a valid email.", form.email);
+    if (!/^[6-9]\d{9}$/.test(digits)) return fail("Please enter a 10-digit WhatsApp number.", form.phone);
+    if (!data.stage) return fail("Please choose your company stage.", form.stage);
+    fail("");
+
+    btn.disabled = true; label.textContent = "Saving…";
+    fetch(CONFIG.SUPABASE_URL + "/rest/v1/" + CONFIG.TABLE, {
+      method: "POST",
+      headers: { apikey: CONFIG.SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify(data)
+    }).then(function (res) {
+      if (!res.ok) throw new Error("Status " + res.status);
+      track("Lead", { value: CONFIG.PRICE, currency: "INR" });
+      store.set("psl_lp_ordered", "1");
+      if (CONFIG.PAYMENT_URL) {
+        track("InitiateCheckout", { value: CONFIG.PRICE, currency: "INR" });
+        label.textContent = "Opening secure payment…";
+        setTimeout(function () { location.href = CONFIG.PAYMENT_URL; }, 400);
+      } else {
+        $("#doneSavedText").textContent = "Thanks, " + data.full_name.split(" ")[0] + ". We'll send your ₹99 payment link on WhatsApp (+91 " + digits + ") shortly.";
+        show("#doneSaved");
+      }
+    }).catch(function () {
+      btn.disabled = false; label.textContent = "Continue to pay ₹99";
+      fail("Something went wrong. Please check your connection and try again.");
+    });
+  });
+
+  /* ---------- Back from the payment page (?paid=1) ---------- */
+  if (params.get("paid") === "1") {
+    show("#donePaid");
+    if (!store.get("psl_lp_paid")) { store.set("psl_lp_paid", "1"); track("Purchase", { value: CONFIG.PRICE, currency: "INR" }); }
+    var go = function () { window.scrollTo({ top: $("#formCard").getBoundingClientRect().top + scrollY - 80, behavior: "instant" }); };
+    if (document.readyState === "complete") go(); else addEventListener("load", go);
+  }
+})();
+</script>
+</body>
+</html>
