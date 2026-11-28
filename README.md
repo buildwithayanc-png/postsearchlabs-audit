@@ -12,7 +12,7 @@ All settings are in the `CONFIG` block at the top of the `<script>` near the end
 |---|---|
 | `VIDEO_URL` | Your 3–4 minute video: a YouTube link (unlisted is fine), a Vimeo link, or a direct `.mp4` link. The player loads only when someone presses play, so the page stays fast. |
 | `VIDEO_POSTER` | Optional cover image. YouTube links get their thumbnail automatically. |
-| `PAYMENT_URL` | Your ₹99 payment link (Razorpay Payment Page, Cashfree, Instamojo…). In the gateway, set the redirect after a successful payment to this page's address with `?paid=1` at the end. |
+| `PAYMENT_URL` | Your ₹99 payment link (Razorpay Payment Page, Cashfree, Instamojo…). In the gateway, set the redirect after a successful payment to `https://audit.postsearchlabs.com/?paid=1`. |
 | `META_PIXEL_ID` | Meta (Facebook/Instagram) Pixel ID. |
 | `GOOGLE_TAG_ID` | Google Ads `AW-…` or GA4 `G-…` ID. |
 | `GOOGLE_ADS_LEAD_LABEL`, `GOOGLE_ADS_PURCHASE_LABEL` | Google Ads conversion labels for the form and the payment. |
@@ -32,3 +32,6 @@ UTM tags, `gclid` and `fbclid` from the ad link are saved with each order.
 Supabase project **agencyos** → Table editor → **audit_orders**. Each new order has `status = pending_payment`. Check the payment in your gateway dashboard (match on email or phone), then change the status to `paid`, and to `delivered` once the report is sent.
 
 The key in `index.html` is Supabase's public publishable key. It can only add a new order; it cannot read, change or delete anything.
+
+## Domain
+The page is served at https://audit.postsearchlabs.com (the `CNAME` file in this repo, plus Settings > Pages > Custom domain). DNS lives at GoDaddy: a CNAME record `audit` pointing to `buildwithayanc-png.github.io`. The old github.io address redirects here.
