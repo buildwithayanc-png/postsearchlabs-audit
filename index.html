@@ -78,7 +78,9 @@ p{margin:0}
 .video__meta{position:absolute;z-index:1;left:20px;bottom:16px;right:20px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font:500 14px/1.3 var(--body);text-align:left}
 .video__meta span:last-child{flex:none;white-space:nowrap;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.55)}
 .video__empty{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;padding:20px;color:#bdbdbd;font-size:15px;background:radial-gradient(closest-side,#2a1a14,#141414)}
-.video__empty strong{color:#fff;font:700 20px/1.2 var(--display)}
+.video__empty strong{color:#fff;font:700 clamp(18px,2.6vw,26px)/1.2 var(--display)}
+.video__soon{display:grid;place-items:center;width:clamp(56px,8vw,84px);height:clamp(56px,8vw,84px);margin-bottom:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 clamp(8px,1.1vw,12px) rgba(242,84,45,.25)}
+.video__soon svg{width:36%;height:36%;margin-left:6%}
 .hero__cta{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:12px}
 .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
 .trust li{display:inline-flex;align-items:center;gap:6px}
@@ -96,7 +98,7 @@ section{padding:80px 0}
 .head h2{font-size:clamp(28px,4.4vw,46px);margin-top:14px}
 .head p{margin-top:16px;color:var(--muted);font-size:18px}
 
-/* Problem: AI chat mock */
+/* Problem */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .split h2{font-size:clamp(28px,4.2vw,44px);margin-top:14px}
 .split .copy>p{margin-top:16px;color:var(--muted);font-size:18px}
@@ -105,17 +107,6 @@ section{padding:80px 0}
 .bullets li b{display:block}
 .bullets li span{color:var(--muted)}
 .bullets li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:7px;background:var(--err-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 6l8 8M14 6l-8 8' stroke='%23B42318' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
-.chat{position:relative;margin:0;padding:22px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 30px 70px -40px rgba(10,10,10,.4)}
-.chat__bar{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);font:600 14px/1 var(--body)}
-.chat__bar svg{width:22px;height:22px}
-.chat__bar em{margin-left:auto;font-style:normal;font-weight:500;color:var(--muted);font-size:12px}
-.msg-u{margin:16px 0 0 auto;max-width:85%;padding:12px 16px;border-radius:18px 18px 4px 18px;background:#F2F2F2;font-size:15px}
-.msg-a{margin-top:16px;font-size:15px}
-.msg-a ol{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
-.msg-a li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--soft)}
-.msg-a li i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font:700 12px/1 var(--body);font-style:normal}
-.miss{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border:1.5px dashed var(--err);border-radius:12px;background:var(--err-bg);color:var(--err);font-weight:600;font-size:15px}
-.note{margin-top:12px;font-size:12px;color:var(--muted);text-align:center}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
 .stat{padding:26px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
 .stat b{display:block;font:800 clamp(40px,6vw,54px)/1 var(--display);color:var(--accent);letter-spacing:-.03em}
@@ -310,7 +301,7 @@ section{padding:80px 0}
 .engines.is-marquee .eng{flex:none;white-space:nowrap}
 @keyframes marq{to{transform:translateX(calc(-50% - 5px))}}
 
-/* Animated AI answer (hero when there is no video yet, and the problem section) */
+/* Animated AI answer (problem section) */
 .caret,.dots{display:none}
 .is-anim .caret{display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:currentColor;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -322,20 +313,20 @@ section{padding:80px 0}
 .is-anim [data-d].on{opacity:1;transform:none}
 .is-anim [data-d="miss"].on{animation:shake .5s .15s}
 @keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
-.msg-a{position:relative}
-.chat.is-anim .msg-u{min-height:calc(3.2em + 24px)}
-.demo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.6vw,18px);padding:clamp(14px,3.4vw,40px);text-align:left;color:#fff;background:radial-gradient(120% 90% at 85% 0%,#3B1D12,#141414 62%)}
+.demo-card{container-type:inline-size;margin:0;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -36px rgba(10,10,10,.55),0 0 0 1px rgba(10,10,10,.06)}
+.demo{display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,3cqw,16px);min-height:clamp(250px,64cqw,350px);padding:clamp(16px,4.8cqw,36px);text-align:left;color:#fff;background:radial-gradient(120% 90% at 85% 0%,#3B1D12,#141414 62%)}
 .demo__top{display:flex;align-items:center;gap:10px}
-.demo__eng{display:inline-flex;align-items:center;gap:8px;padding:5px 13px 5px 5px;border-radius:999px;background:rgba(255,255,255,.1);font:600 clamp(12.5px,1.6vw,16px)/1 var(--body)}
+.demo__eng{display:inline-flex;align-items:center;gap:8px;padding:5px 13px 5px 5px;border-radius:999px;background:rgba(255,255,255,.1);font:600 clamp(13px,3cqw,15px)/1 var(--body)}
 .demo__eng .ic{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff}
 .demo__eng svg{width:15px;height:15px}
 .demo__top em{margin-left:auto;font:500 10.5px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#8E8E8E}
-.demo__q{min-height:2.5em;font:700 clamp(17px,3.2vw,34px)/1.25 var(--display);letter-spacing:-.015em}
+.demo__q{min-height:2.5em;font:700 clamp(18px,5cqw,28px)/1.25 var(--display);letter-spacing:-.015em}
 .demo__ans{position:relative;color:#BDBDBD}
-.demo__a{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.demo__a li{display:inline-flex;align-items:center;gap:7px;padding:clamp(6px,1vw,11px) clamp(9px,1.5vw,16px);border-radius:10px;background:rgba(255,255,255,.09);font:500 clamp(12px,1.55vw,17px)/1.2 var(--body);color:#ECECEC}
+.demo__a{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.demo__a li{display:inline-flex;align-items:center;gap:7px;padding:clamp(6px,2cqw,10px) clamp(8px,2.8cqw,14px);border-radius:10px;background:rgba(255,255,255,.09);font:500 clamp(11.5px,3.3cqw,15.5px)/1.2 var(--body);color:#ECECEC}
 .demo__a li i{font-style:normal;font-weight:700;color:#FFB59E}
-.demo__miss{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:clamp(6px,1vw,11px) clamp(10px,1.5vw,16px);border:1.5px dashed #FF8A80;border-radius:10px;background:rgba(255,138,128,.13);color:#FFB3AD;font:600 clamp(12.5px,1.6vw,17px)/1.2 var(--body)}
+.demo__miss{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:clamp(7px,2cqw,10px) clamp(10px,2.8cqw,14px);border:1.5px dashed #FF8A80;border-radius:10px;background:rgba(255,138,128,.13);color:#FFB3AD;font:600 clamp(12.5px,3.5cqw,16px)/1.2 var(--body)}
+.demo__note{margin-top:4px;font-size:12.5px;color:#8E8E8E}
 
 /* Self-test note */
 .try{margin-top:22px;padding:14px 16px;border-left:3px solid var(--accent);border-radius:0 12px 12px 0;background:#fff;font-size:15.5px;color:#3D3D3D}
@@ -409,7 +400,7 @@ section{padding:80px 0}
   .stats,.steps,.fit,.princ{grid-template-columns:1fr}
   .grid2{grid-template-columns:1fr;gap:0}
   .why{grid-template-columns:1fr;gap:18px;padding:28px;text-align:center}
-  .form,.chat,.report{padding:20px}
+  .form,.report{padding:20px}
   .head p,.split .copy>p{font-size:16.5px}
   .cmp__r{grid-template-columns:112px 1fr 50px;gap:9px;font-size:13px}
   .sticky{display:flex}
@@ -499,20 +490,17 @@ section{padding:80px 0}
           </ul>
           <p class="try"><b>Try it right now.</b> Open ChatGPT and ask for the best tools in your category. Don't see your name? This audit shows you why, and what to do about it.</p>
         </div>
-        <figure class="chat" data-demo="2">
-          <div class="chat__bar"><svg aria-hidden="true"><use data-d-use href="#i-chatgpt"/></svg><span data-d-name>ChatGPT</span><em>Illustration</em></div>
-          <p class="msg-u" data-d="q"><span data-q>What's the best tool in [your category] for a startup like mine?</span><i class="caret" aria-hidden="true"></i></p>
-          <div class="msg-a">
-            <span class="dots" data-d="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <p data-d="intro">Here are three popular options worth considering:</p>
-            <ol>
-              <li data-d="row"><i>1</i>Your biggest competitor</li>
-              <li data-d="row"><i>2</i>A well-funded incumbent</li>
-              <li data-d="row"><i>3</i>A newer rival</li>
-            </ol>
+        <figure class="demo-card">
+          <div class="demo" data-demo="0">
+            <div class="demo__top"><span class="demo__eng"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use data-d-use href="#i-chatgpt"/></svg></span><span data-d-name>ChatGPT</span></span><em>Illustration</em></div>
+            <p class="demo__q" data-d="q"><span data-q>Best CRM for a small sales team in India?</span><i class="caret" aria-hidden="true"></i></p>
+            <div class="demo__ans">
+              <span class="dots" data-d="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <ol class="demo__a"><li data-d="row"><i>#1</i>Competitor</li><li data-d="row"><i>#2</i>Incumbent</li><li data-d="row"><i>#3</i>New rival</li></ol>
+            </div>
+            <p class="demo__miss" data-d="miss">✕ Your startup: not mentioned</p>
+            <p class="demo__note">Your audit shows the real answers for your category.</p>
           </div>
-          <p class="miss" data-d="miss"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 5.5v5.5M10 13.6v.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Your startup: not mentioned</p>
-          <figcaption class="note">This audit shows you the real answers for your category.</figcaption>
         </figure>
       </div>
 
@@ -903,14 +891,9 @@ var CONFIG = {
   }
   var box = $("#video"), v = parseVideo(CONFIG.VIDEO_URL);
   if (!v) {
-    // No video yet: show an animated example of an AI answer instead of an empty box.
-    box.setAttribute("aria-label", "Illustration: an AI answer that leaves your startup out");
-    box.innerHTML = '<div class="demo" data-demo="0">' +
-      '<div class="demo__top"><span class="demo__eng"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use data-d-use href="#i-chatgpt"/></svg></span><span data-d-name>ChatGPT</span></span><em>Illustration</em></div>' +
-      '<p class="demo__q" data-d="q"><span data-q>Best CRM for a small sales team in India?</span><i class="caret" aria-hidden="true"></i></p>' +
-      '<div class="demo__ans"><span class="dots" data-d="dots" aria-hidden="true"><i></i><i></i><i></i></span>' +
-      '<ol class="demo__a"><li data-d="row"><i>#1</i>Competitor</li><li data-d="row"><i>#2</i>Incumbent</li><li data-d="row"><i>#3</i>New rival</li></ol></div>' +
-      '<p class="demo__miss" data-d="miss">✕ Your startup: not mentioned</p></div>';
+    // No video yet: a "coming soon" cover holds the spot. Paste the link in VIDEO_URL above and the player appears here.
+    box.innerHTML = '<div class="video__empty"><span class="video__soon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>' +
+      '<strong>Video coming soon</strong><span>How AI picks which startups to recommend · ' + CONFIG.VIDEO_LENGTH + '</span></div>';
   } else {
     var poster = CONFIG.VIDEO_POSTER || v.poster || "";
     var face = document.createElement("button");
@@ -1031,7 +1014,7 @@ var CONFIG = {
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     var groups = new Map();
-    document.querySelectorAll(".head,.split .copy,.chat,.stat,.src,.item,.report,.why,.fit__col,.step,.order__pitch,.form,.pr,.founder,.faq details,.band h2,.band p,.band .trust").forEach(function (el) {
+    document.querySelectorAll(".head,.split .copy,.demo-card,.stat,.src,.item,.report,.why,.fit__col,.step,.order__pitch,.form,.pr,.founder,.faq details,.band h2,.band p,.band .trust").forEach(function (el) {
       if (el.getBoundingClientRect().top < innerHeight * 0.9) return;
       var k = groups.get(el.parentNode) || 0;
       groups.set(el.parentNode, k + 1);
