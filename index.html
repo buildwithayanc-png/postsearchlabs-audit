@@ -698,9 +698,15 @@ var CONFIG = {
   VIDEO_POSTER: "",
   VIDEO_LENGTH: "4 min",
 
-  // Your ₹99 payment link (Razorpay Payment Page, Cashfree, Instamojo, etc.).
-  // In the gateway, set the "redirect after payment" URL to this page with ?paid=1 at the end.
-  // While this is empty, the form still saves the order and tells the visitor you'll send a link on WhatsApp.
+  // Payments: Razorpay Checkout opens on this page (UPI QR, GPay, PhonePe, cards, netbanking).
+  // The Razorpay keys live in Supabase (Edge Functions → Secrets), never in this file.
+  // Until they are set, the form still saves the order and tells the visitor you'll send a link on WhatsApp.
+  CHECKOUT_FUNCTION: "https://jbthimqagqthsoraffyl.supabase.co/functions/v1/audit-checkout",
+  BRAND_LOGO: "https://audit.postsearchlabs.com/apple-touch-icon.png",
+  BRAND_COLOR: "#F2542D",
+
+  // Optional backup: a payment link (Razorpay Payment Page etc.), used only if Checkout is not set up.
+  // In the gateway, set the "redirect after payment" URL to https://audit.postsearchlabs.com/?paid=1
   PAYMENT_URL: "",
 
   // Ad tracking. Leave empty to switch off.
@@ -858,35 +864,132 @@ var CONFIG = {
     if (!data.stage) return fail("Please choose your company stage.", form.stage);
     fail("");
 
+    // Same details as an order already started on this visit (the buyer closed the payment window)? Reopen it.
+    var key = [data.website, data.full_name, data.email, data.phone, data.stage, data.product].join("|");
+    if (pending && pending.key === key) return openCheckout(pending, data);
+
     btn.disabled = true; label.textContent = "Saving…";
-    fetch(CONFIG.SUPABASE_URL + "/rest/v1/" + CONFIG.TABLE, {
-      method: "POST",
-      headers: { apikey: CONFIG.SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
-      body: JSON.stringify(data)
-    }).then(function (res) {
-      if (!res.ok) throw new Error("Status " + res.status);
-      track("Lead", { value: CONFIG.PRICE, currency: "INR" });
-      store.set("psl_lp_ordered", "1");
-      if (CONFIG.PAYMENT_URL) {
-        track("InitiateCheckout", { value: CONFIG.PRICE, currency: "INR" });
-        label.textContent = "Opening secure payment…";
-        setTimeout(function () { location.href = CONFIG.PAYMENT_URL; }, 400);
-      } else {
-        $("#doneSavedText").textContent = "Thanks, " + data.full_name.split(" ")[0] + ". We'll send your ₹99 payment link on WhatsApp (+91 " + digits + ") shortly.";
-        show("#doneSaved");
+    loadCheckout();
+    post(CONFIG.CHECKOUT_FUNCTION, Object.assign({ action: "create" }, data)).then(function (r) {
+      if (!r.ok) throw new Error("create failed");
+      leadSaved();
+      if (r.gateway) {
+        pending = { key: key, order_id: r.order_id, razorpay_order_id: r.razorpay_order_id, key_id: r.key, amount: r.amount, currency: r.currency };
+        return openCheckout(pending, data);
       }
+      afterSaveWithoutCheckout(data, digits);
     }).catch(function () {
-      btn.disabled = false; label.textContent = "Continue to pay ₹99";
+      // Checkout service unreachable: save the order the simple way so the lead is never lost.
+      return fetch(CONFIG.SUPABASE_URL + "/rest/v1/" + CONFIG.TABLE, {
+        method: "POST",
+        headers: { apikey: CONFIG.SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify(data)
+      }).then(function (res) {
+        if (!res.ok) throw new Error("Status " + res.status);
+        leadSaved();
+        afterSaveWithoutCheckout(data, digits);
+      });
+    }).catch(function () {
+      resetButton();
       fail("Something went wrong. Please check your connection and try again.");
     });
   });
 
+  var pending = null;
+  function post(url, body) {
+    return fetch(url, {
+      method: "POST",
+      headers: { apikey: CONFIG.SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (res) { return res.json(); });
+  }
+  function resetButton() { btn.disabled = false; label.textContent = "Continue to pay ₹99"; }
+  function leadSaved() {
+    if (store.get("psl_lp_ordered")) return;
+    store.set("psl_lp_ordered", "1");
+    track("Lead", { value: CONFIG.PRICE, currency: "INR" });
+  }
+  function scrollToCard() { window.scrollTo({ top: $("#formCard").getBoundingClientRect().top + scrollY - 80, behavior: "smooth" }); }
+  function paid() {
+    show("#donePaid"); scrollToCard();
+    if (!store.get("psl_lp_paid")) { store.set("psl_lp_paid", "1"); track("Purchase", { value: CONFIG.PRICE, currency: "INR" }); }
+  }
+  function afterSaveWithoutCheckout(data, digits) {
+    if (CONFIG.PAYMENT_URL) {
+      track("InitiateCheckout", { value: CONFIG.PRICE, currency: "INR" });
+      label.textContent = "Opening secure payment…";
+      setTimeout(function () { location.href = CONFIG.PAYMENT_URL; }, 400);
+    } else {
+      $("#doneSavedText").textContent = "Thanks, " + data.full_name.split(" ")[0] + ". We'll send your ₹99 payment link on WhatsApp (+91 " + digits + ") shortly.";
+      show("#doneSaved");
+    }
+  }
+
+  // Razorpay's checkout script loads when the visitor starts filling the form, so the payment window opens fast.
+  var checkoutReady = null;
+  function loadCheckout() {
+    if (window.Razorpay) return Promise.resolve();
+    if (checkoutReady) return checkoutReady;
+    checkoutReady = new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = "https://checkout.razorpay.com/v1/checkout.js";
+      s.async = true;
+      s.onload = resolve;
+      s.onerror = function () { checkoutReady = null; reject(new Error("checkout script")); };
+      document.head.appendChild(s);
+    });
+    return checkoutReady;
+  }
+  form.addEventListener("focusin", function () { loadCheckout().catch(function () {}); }, { once: true });
+
+  function openCheckout(p, data) {
+    btn.disabled = true; label.textContent = "Opening secure payment…";
+    return loadCheckout().then(function () {
+      track("InitiateCheckout", { value: CONFIG.PRICE, currency: "INR" });
+      var rzp = new window.Razorpay({
+        key: p.key_id,
+        order_id: p.razorpay_order_id,
+        amount: p.amount,
+        currency: p.currency,
+        name: "PostSearchLabs",
+        description: "₹99 AI Visibility Audit",
+        image: CONFIG.BRAND_LOGO,
+        prefill: { name: data.full_name, email: data.email, contact: data.phone },
+        notes: { order_id: p.order_id, website: data.website },
+        theme: { color: CONFIG.BRAND_COLOR },
+        retry: { enabled: true },
+        modal: {
+          confirm_close: true,
+          ondismiss: function () {
+            resetButton();
+            fail("Payment not completed. Tap the button to try again; your details are saved.");
+          }
+        },
+        handler: function (resp) {
+          label.textContent = "Confirming payment…";
+          post(CONFIG.CHECKOUT_FUNCTION, {
+            action: "verify",
+            order_id: p.order_id,
+            razorpay_order_id: resp.razorpay_order_id,
+            razorpay_payment_id: resp.razorpay_payment_id,
+            razorpay_signature: resp.razorpay_signature
+          }).catch(function () {}).then(function () {
+            // Razorpay has taken the payment. If the check above failed, the webhook or a manual check marks it paid.
+            pending = null;
+            paid();
+          });
+        }
+      });
+      rzp.open();
+    }).catch(function () {
+      // The payment window could not load (blocked or offline). The order is saved, so fall back.
+      afterSaveWithoutCheckout(data, data.phone.slice(3));
+    });
+  }
+
   /* ---------- Back from the payment page (?paid=1) ---------- */
   if (params.get("paid") === "1") {
-    show("#donePaid");
-    if (!store.get("psl_lp_paid")) { store.set("psl_lp_paid", "1"); track("Purchase", { value: CONFIG.PRICE, currency: "INR" }); }
-    var go = function () { window.scrollTo({ top: $("#formCard").getBoundingClientRect().top + scrollY - 80, behavior: "instant" }); };
-    if (document.readyState === "complete") go(); else addEventListener("load", go);
+    if (document.readyState === "complete") paid(); else addEventListener("load", paid);
   }
 })();
 </script>

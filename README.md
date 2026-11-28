@@ -12,24 +12,32 @@ All settings are in the `CONFIG` block at the top of the `<script>` near the end
 |---|---|
 | `VIDEO_URL` | Your 3–4 minute video: a YouTube link (unlisted is fine), a Vimeo link, or a direct `.mp4` link. The player loads only when someone presses play, so the page stays fast. |
 | `VIDEO_POSTER` | Optional cover image. YouTube links get their thumbnail automatically. |
-| `PAYMENT_URL` | Your ₹99 payment link (Razorpay Payment Page, Cashfree, Instamojo…). In the gateway, set the redirect after a successful payment to `https://audit.postsearchlabs.com/?paid=1`. |
+| `PAYMENT_URL` | Optional backup payment link, used only when Razorpay Checkout is not set up (see Payments). |
 | `META_PIXEL_ID` | Meta (Facebook/Instagram) Pixel ID. |
 | `GOOGLE_TAG_ID` | Google Ads `AW-…` or GA4 `G-…` ID. |
 | `GOOGLE_ADS_LEAD_LABEL`, `GOOGLE_ADS_PURCHASE_LABEL` | Google Ads conversion labels for the form and the payment. |
 
-While `PAYMENT_URL` is empty, the form still saves the order and tells the visitor you'll send the payment link on WhatsApp.
+
+## Payments (Razorpay Checkout)
+
+The Razorpay payment window opens on this page: UPI QR on desktop, GPay / PhonePe / UPI apps on phones, cards and netbanking.
+
+- The Supabase Edge Function `audit-checkout` (source in `supabase/functions/audit-checkout/index.ts`) saves the order, creates the Razorpay order, and checks Razorpay's signature after payment before marking the order `paid`.
+- The Razorpay keys are Supabase secrets (Supabase → Edge Functions → Secrets): `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`. Never put the key secret in `index.html`. Use test keys (`rzp_test_…`) first, then swap in live keys (`rzp_live_…`) after Razorpay activates the account.
+- Optional backup: in Razorpay → Webhooks, add `https://jbthimqagqthsoraffyl.supabase.co/functions/v1/audit-checkout` with the events `payment.captured` and `order.paid`, and save its secret as `RAZORPAY_WEBHOOK_SECRET`. Then an order is marked paid even if the buyer closes the tab right after paying.
+- Without the keys, the form still saves the order and tells the visitor you'll send the payment link on WhatsApp.
 
 ## Flow and tracking
 
 1. Visitor fills the form → the order is saved to Supabase → `Lead` event.
-2. Page sends them to `PAYMENT_URL` → `InitiateCheckout` event.
-3. Gateway sends them back to `…?paid=1` → thank-you message → `Purchase` event (₹99, once per visit).
+2. The Razorpay payment window opens → `InitiateCheckout` event.
+3. Payment succeeds and is verified → order marked `paid` → thank-you message → `Purchase` event (₹99, once per visit).
 
 UTM tags, `gclid` and `fbclid` from the ad link are saved with each order.
 
 ## Where orders go
 
-Supabase project **agencyos** → Table editor → **audit_orders**. Each new order has `status = pending_payment`. Check the payment in your gateway dashboard (match on email or phone), then change the status to `paid`, and to `delivered` once the report is sent.
+Supabase project **agencyos** → Table editor → **audit_orders**. Each new order starts as `pending_payment` and becomes `paid` automatically after a verified Razorpay payment. Change it to `delivered` once the report is sent. New orders are also copied to the Google Sheet "PostSeachLabs Landing page Funnel Leads" (tab Leads) by a database trigger.
 
 The key in `index.html` is Supabase's public publishable key. It can only add a new order; it cannot read, change or delete anything.
 
