@@ -267,9 +267,116 @@ section{padding:80px 0}
 .foot__bar{align-items:center}
 
 /* Sticky CTA on phones */
-.sticky{position:fixed;z-index:30;left:0;right:0;bottom:0;display:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+.sticky{position:fixed;z-index:30;left:0;right:0;bottom:0;display:none;align-items:center;gap:14px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -10px 30px -18px rgba(10,10,10,.35);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .sticky.is-on{transform:none}
-.sticky .btn{width:100%;min-height:50px}
+.sticky__t{display:grid;gap:2px;flex:none;padding-left:4px}
+.sticky__t b{font:800 21px/1 var(--display);letter-spacing:-.02em}
+.sticky__t span{font-size:11.5px;line-height:1.2;color:var(--muted)}
+.sticky .btn{flex:1;min-height:50px;padding:0 16px}
+
+/* ---------- Motion and polish ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .kicker,.hero h1,.hero .video,.hero__cta{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.06s}.hero .video{animation-delay:.14s}.hero__cta{animation-delay:.22s}
+@keyframes drift{from{transform:translateX(-56%) scale(1)}to{transform:translateX(-44%) scale(1.14)}}
+.hero::before{animation:drift 10s ease-in-out infinite alternate}
+
+/* Buttons: light sweep + soft pulse on the main calls to action */
+.btn--accent{position:relative;overflow:hidden}
+.btn--accent::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.38),rgba(255,255,255,0));transform:translateX(-180%) skewX(-18deg);animation:shine 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,60%{transform:translateX(-180%) skewX(-18deg)}100%{transform:translateX(380%) skewX(-18deg)}}
+.btn--sm::after{display:none}
+@keyframes pulse{0%{box-shadow:0 10px 24px -10px rgba(242,84,45,.7),0 0 0 0 rgba(242,84,45,.5)}75%,100%{box-shadow:0 10px 24px -10px rgba(242,84,45,.7),0 0 0 14px rgba(242,84,45,0)}}
+.hero__cta .btn,.band .btn,.form .btn.ready{animation:pulse 2.4s ease-out infinite}
+
+/* Reading progress line under the header */
+.top__bar{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+
+/* Cards lift on hover */
+@media (hover:hover){
+  .item,.stat,.step,.pr,.fit__col{transition:transform .25s,box-shadow .25s,border-color .25s}
+  .item:hover,.stat:hover,.step:hover,.pr:hover,.fit__col:hover{transform:translateY(-3px);border-color:#DCDCDC;box-shadow:0 18px 40px -28px rgba(10,10,10,.35)}
+}
+
+/* Reveal on scroll (class added by the script, so the page is complete without it) */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .65s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .65s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+
+/* AI engines: slow moving strip */
+.engines__track{display:contents}
+.engines.is-marquee{display:block;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.engines.is-marquee .engines__track{display:flex;gap:10px;width:max-content;padding:2px 0;animation:marq 28s linear infinite}
+.engines.is-marquee:hover .engines__track{animation-play-state:paused}
+.engines.is-marquee .eng{flex:none;white-space:nowrap}
+@keyframes marq{to{transform:translateX(calc(-50% - 5px))}}
+
+/* Animated AI answer (hero when there is no video yet, and the problem section) */
+.caret,.dots{display:none}
+.is-anim .caret{display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:currentColor;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.is-anim .dots{display:flex;gap:5px;position:absolute;left:2px;top:8px}
+.dots i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.35;animation:dot 1s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{40%{opacity:1;transform:translateY(-4px)}}
+.is-anim [data-d]{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.is-anim [data-d].on{opacity:1;transform:none}
+.is-anim [data-d="miss"].on{animation:shake .5s .15s}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.msg-a{position:relative}
+.chat.is-anim .msg-u{min-height:calc(3.2em + 24px)}
+.demo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.6vw,18px);padding:clamp(14px,3.4vw,40px);text-align:left;color:#fff;background:radial-gradient(120% 90% at 85% 0%,#3B1D12,#141414 62%)}
+.demo__top{display:flex;align-items:center;gap:10px}
+.demo__eng{display:inline-flex;align-items:center;gap:8px;padding:5px 13px 5px 5px;border-radius:999px;background:rgba(255,255,255,.1);font:600 clamp(12.5px,1.6vw,16px)/1 var(--body)}
+.demo__eng .ic{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff}
+.demo__eng svg{width:15px;height:15px}
+.demo__top em{margin-left:auto;font:500 10.5px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#8E8E8E}
+.demo__q{min-height:2.5em;font:700 clamp(17px,3.2vw,34px)/1.25 var(--display);letter-spacing:-.015em}
+.demo__ans{position:relative;color:#BDBDBD}
+.demo__a{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.demo__a li{display:inline-flex;align-items:center;gap:7px;padding:clamp(6px,1vw,11px) clamp(9px,1.5vw,16px);border-radius:10px;background:rgba(255,255,255,.09);font:500 clamp(12px,1.55vw,17px)/1.2 var(--body);color:#ECECEC}
+.demo__a li i{font-style:normal;font-weight:700;color:#FFB59E}
+.demo__miss{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:clamp(6px,1vw,11px) clamp(10px,1.5vw,16px);border:1.5px dashed #FF8A80;border-radius:10px;background:rgba(255,138,128,.13);color:#FFB3AD;font:600 clamp(12.5px,1.6vw,17px)/1.2 var(--body)}
+
+/* Self-test note */
+.try{margin-top:22px;padding:14px 16px;border-left:3px solid var(--accent);border-radius:0 12px 12px 0;background:#fff;font-size:15.5px;color:#3D3D3D}
+.try b{color:var(--ink)}
+
+/* Numbers that count up */
+[data-count]{font-variant-numeric:tabular-nums}
+
+/* Sample report "scan" */
+.row em.chk{color:#8A8A8A;font-weight:500}
+.row em.pop{animation:pop .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+.rp{transition:opacity .45s,transform .45s}
+.rp.rp-hide{opacity:0;transform:translateY(8px)}
+
+/* Price comparison */
+.cmp{margin-top:22px;display:grid;gap:9px;text-align:left}
+.cmp__t{font:600 13px/1 var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--accent-ink)}
+.why .cmp__t{margin-top:0;font:600 13px/1 var(--body);color:var(--accent-ink)}
+.why .cmp__n{margin-top:0;font-size:12.5px;color:#6B6B6B}
+.cmp__r{display:grid;grid-template-columns:168px 1fr 58px;align-items:center;gap:12px;font-size:14.5px;color:#3D3D3D}
+.cmp__r>div{height:10px;border-radius:99px;background:rgba(10,10,10,.08);overflow:hidden}
+.cmp__r i{display:block;width:var(--w);height:100%;border-radius:inherit;background:#B5ACA7;transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.cmp__r b{text-align:right;font-weight:600;white-space:nowrap}
+.cmp__r--us{font-weight:600;color:var(--ink)}
+.cmp__r--us i{background:var(--accent)}
+.cmp__r--us b{color:var(--accent-ink);font-weight:800}
+.cmp--wait .cmp__r i{transform:scaleX(0)}
+.cmp__n{font-size:12.5px;color:#6B6B6B}
+
+/* Form polish */
+.field.ok input{border-color:#8FD0A5;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23E7F6EC'/%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23137A3E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 12px center/20px no-repeat}
+.form.flash{animation:flash 1.5s ease .45s}
+@keyframes flash{0%,100%{box-shadow:0 24px 60px -36px rgba(10,10,10,.35),0 0 0 0 rgba(242,84,45,0)}30%{box-shadow:0 24px 60px -36px rgba(10,10,10,.35),0 0 0 6px rgba(242,84,45,.35)}}
+.done.is-on .ico{animation:pop .5s cubic-bezier(.2,.7,.2,1)}
+
+/* FAQ opens softly */
+.faq details[open] p{animation:faqIn .3s ease}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.faq summary{transition:color .2s}
+.faq summary:hover{color:var(--accent-ink)}
 
 @media (max-width:960px){
   .split,.get,.order{grid-template-columns:1fr;gap:32px}
@@ -304,7 +411,8 @@ section{padding:80px 0}
   .why{grid-template-columns:1fr;gap:18px;padding:28px;text-align:center}
   .form,.chat,.report{padding:20px}
   .head p,.split .copy>p{font-size:16.5px}
-  .sticky{display:block}
+  .cmp__r{grid-template-columns:112px 1fr 50px;gap:9px;font-size:13px}
+  .sticky{display:flex}
   .foot{padding-bottom:76px}
   .foot__main{grid-template-columns:1fr 1fr;gap:28px;padding:44px 0 32px}
 }
@@ -341,13 +449,14 @@ section{padding:80px 0}
     </a>
     <a class="btn btn--sm" href="#order" data-cta="header">Get audit · ₹99</a>
   </div>
+  <span class="top__bar" id="topBar" aria-hidden="true"></span>
 </header>
 
 <main>
   <!-- HERO: headline, video, CTA. On phones the video is on the first screen. -->
   <section class="hero">
     <div class="wrap">
-      <span class="kicker">For startup founders · ₹99 AI audit</span>
+      <span class="kicker">For Indian startup founders · ₹99 AI audit</span>
       <h1>Customers ask ChatGPT what to buy. <span class="hl">Does it name you?</span></h1>
 
       <div class="video" id="video" aria-label="Video: how AI decides which startups to recommend"></div>
@@ -361,17 +470,17 @@ section{padding:80px 0}
         </ul>
       </div>
 
-      <p class="lede">Watch the short breakdown. Then find out exactly where AI recommends your startup, who it picks instead, and the 3 fixes that change it. All for ₹99.</p>
+      <p class="lede">Your customers have stopped Googling. They ask AI, and AI names only a few brands. In 48 hours, see exactly what it says about you, who it picks instead, and the 3 fixes that change it. All for ₹99.</p>
 
       <p class="engines-t">We check your startup on all 6 AI engines</p>
-      <div class="engines">
+      <div class="engines" id="engines"><div class="engines__track">
         <span class="eng"><svg aria-hidden="true"><use href="#i-chatgpt"/></svg>ChatGPT</span>
         <span class="eng"><svg aria-hidden="true"><use href="#i-gemini"/></svg>Gemini</span>
         <span class="eng"><svg aria-hidden="true"><use href="#i-perplexity"/></svg>Perplexity</span>
         <span class="eng"><svg aria-hidden="true"><use href="#i-claude"/></svg>Claude</span>
         <span class="eng"><svg aria-hidden="true"><use href="#i-google"/></svg>Google AI Overviews</span>
         <span class="eng"><svg aria-hidden="true"><use href="#i-google"/></svg>Google AI Mode</span>
-      </div>
+      </div></div>
     </div>
   </section>
 
@@ -381,33 +490,35 @@ section{padding:80px 0}
       <div class="split">
         <div class="copy">
           <span class="kicker">The shift nobody warned you about</span>
-          <h2>Your next customer won't Google you. They'll ask AI, and it answers with 3 names.</h2>
-          <p>There is no page two in an AI answer. If your startup isn't one of those names, you're not in the race, and you'll never even see the customers you lost.</p>
+          <h2>Your next customer won't Google you. They'll ask AI, and AI gives them 3 names.</h2>
+          <p>An AI answer has no page two. If your startup isn't one of those names, you're out of the race before it starts, and no dashboard will ever show you the customers you lost.</p>
           <ul class="bullets">
-            <li><b>Lost deals you can't see.</b><span>They never visit your site, so no analytics tool shows the drop.</span></li>
-            <li><b>Your competitors get compounding credit.</b><span>Every time AI names them, it reinforces them as "the default".</span></li>
+            <li><b>Lost deals you can't see.</b><span>They never reach your site, so no analytics tool shows the drop.</span></li>
+            <li><b>Competitors collect the credit.</b><span>Every time AI names them, they become the default choice.</span></li>
             <li><b>Great product, still invisible.</b><span>AI recommends what it can find and trust, not what's best.</span></li>
           </ul>
+          <p class="try"><b>Try it right now.</b> Open ChatGPT and ask for the best tools in your category. Don't see your name? This audit shows you why, and what to do about it.</p>
         </div>
-        <figure class="chat">
-          <div class="chat__bar"><svg aria-hidden="true"><use href="#i-chatgpt"/></svg>ChatGPT<em>Illustration</em></div>
-          <p class="msg-u">What's the best tool in [your category] for a startup like mine?</p>
+        <figure class="chat" data-demo="2">
+          <div class="chat__bar"><svg aria-hidden="true"><use data-d-use href="#i-chatgpt"/></svg><span data-d-name>ChatGPT</span><em>Illustration</em></div>
+          <p class="msg-u" data-d="q"><span data-q>What's the best tool in [your category] for a startup like mine?</span><i class="caret" aria-hidden="true"></i></p>
           <div class="msg-a">
-            <p>Here are three popular options worth considering:</p>
+            <span class="dots" data-d="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <p data-d="intro">Here are three popular options worth considering:</p>
             <ol>
-              <li><i>1</i>Your biggest competitor</li>
-              <li><i>2</i>A well-funded incumbent</li>
-              <li><i>3</i>A newer rival</li>
+              <li data-d="row"><i>1</i>Your biggest competitor</li>
+              <li data-d="row"><i>2</i>A well-funded incumbent</li>
+              <li data-d="row"><i>3</i>A newer rival</li>
             </ol>
           </div>
-          <p class="miss"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 5.5v5.5M10 13.6v.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Your startup: not mentioned</p>
+          <p class="miss" data-d="miss"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 5.5v5.5M10 13.6v.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Your startup: not mentioned</p>
           <figcaption class="note">This audit shows you the real answers for your category.</figcaption>
         </figure>
       </div>
 
       <div class="stats">
-        <div class="stat"><b>51%</b><p>of B2B software buyers now start their research in an AI chatbot, not a search engine.</p></div>
-        <div class="stat"><b>69%</b><p>picked a different vendor than they planned because of what a chatbot told them.</p></div>
+        <div class="stat"><b data-count>51%</b><p>of B2B software buyers now start their research in an AI chatbot, not a search engine.</p></div>
+        <div class="stat"><b data-count>69%</b><p>picked a different vendor than they planned because of what a chatbot told them.</p></div>
         <div class="stat"><b>1 in 3</b><p>bought from a vendor they had never heard of before.</p></div>
       </div>
       <p class="src">Source: G2, The Answer Economy. Survey of 1,076 B2B software buyers, March 2026.</p>
@@ -419,8 +530,8 @@ section{padding:80px 0}
     <div class="wrap">
       <div class="head">
         <span class="kicker">Inside your ₹99 audit</span>
-        <h2>Exactly where you stand in AI search, and what to do about it.</h2>
-        <p>No vague "AI score". You see the real answers AI gives your customers, and a short, ranked list of what to fix.</p>
+        <h2>Exactly where you stand in AI search, and what to do next.</h2>
+        <p>No vague "AI score". You see the real answers AI gives your customers, plus a short, ranked list of what to fix first.</p>
       </div>
       <div class="get">
         <div class="items">
@@ -444,10 +555,10 @@ section{padding:80px 0}
             <div class="row"><span class="ic"><svg aria-hidden="true"><use href="#i-google"/></svg></span>Google AI Overviews<em class="y">Cited</em></div>
             <div class="row"><span class="ic"><svg aria-hidden="true"><use href="#i-google"/></svg></span>Google AI Mode<em class="x">Not mentioned</em></div>
           </div>
-          <p class="rep-sub">Named instead of you</p>
-          <div class="chips"><span>Competitor A · 5/6</span><span>Competitor B · 3/6</span><span>Competitor C · 2/6</span></div>
-          <p class="rep-sub">Fix #1</p>
-          <p class="fix">Get listed on the review sites AI cites most for your category.</p>
+          <p class="rep-sub rp">Named instead of you</p>
+          <div class="chips rp"><span>Competitor A · 5/6</span><span>Competitor B · 3/6</span><span>Competitor C · 2/6</span></div>
+          <p class="rep-sub rp">Fix #1</p>
+          <p class="fix rp">Get listed on the review sites AI cites most for your category.</p>
         </aside>
       </div>
     </div>
@@ -457,10 +568,18 @@ section{padding:80px 0}
   <section class="soft">
     <div class="wrap">
       <div class="why">
-        <div class="why__price">₹99<small>one-time · no subscription</small></div>
+        <div class="why__price"><span data-count>₹99</span><small>one-time · no subscription</small></div>
         <div>
-          <h2>Why only ₹99? Because you shouldn't need an agency retainer to know where you stand.</h2>
+          <h2>Why just ₹99? Because finding out where you stand shouldn't need an agency retainer.</h2>
           <p>Most founders have no idea what AI says about them. ₹99 makes it an easy yes, and keeps our time for founders who'll act on it. The report is yours to keep, whether or not you ever work with us.</p>
+          <div class="cmp" id="cmp" aria-label="How ₹99 compares with everyday spends">
+            <p class="cmp__t">₹99 is less than</p>
+            <div class="cmp__r"><span>A café coffee</span><div><i style="--w:62%"></i></div><b>~₹250</b></div>
+            <div class="cmp__r"><span>A movie ticket</span><div><i style="--w:75%;--d:120ms"></i></div><b>~₹300</b></div>
+            <div class="cmp__r"><span>One food delivery order</span><div><i style="--w:100%;--d:240ms"></i></div><b>~₹400</b></div>
+            <div class="cmp__r cmp__r--us"><span>Your AI audit</span><div><i style="--w:25%;--d:420ms"></i></div><b>₹99</b></div>
+            <p class="cmp__n">Typical big-city prices, shown for scale.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -512,7 +631,7 @@ section{padding:80px 0}
     <div class="wrap order">
       <div class="order__pitch">
         <span class="kicker">Get your audit</span>
-        <h2>See what AI tells your customers about you, in 48 hours.</h2>
+        <h2>See what AI tells your customers about you. In 48 hours. For ₹99.</h2>
         <p>Reviewed by a person, not generated by a bot. Real answers from the AI engines your customers use.</p>
         <div class="summary" aria-label="Order summary">
           <div><span>AI visibility check on 6 engines</span><span>Included</span></div>
@@ -523,14 +642,15 @@ section{padding:80px 0}
         <ul class="ticks">
           <li>One-time payment. No subscription, no auto-renew</li>
           <li>Delivered on email and WhatsApp within 48 hours</li>
+          <li>If we can't deliver your audit, you get a full refund</li>
           <li>Your details stay private, never sold or shared</li>
         </ul>
       </div>
 
       <div class="form" id="formCard">
         <form id="orderForm" novalidate>
-          <h3>Start your audit</h3>
-          <p class="sub">Takes about a minute.</p>
+          <h3>Start your ₹99 audit</h3>
+          <p class="sub">Takes about a minute. No logins or passwords needed.</p>
           <div class="progress" aria-hidden="true"><span class="on">1. Your details</span><span>2. Pay ₹99</span><span>3. Report in 48h</span></div>
 
           <div class="field">
@@ -621,6 +741,7 @@ section{padding:80px 0}
         <details open><summary>What is GEO, or AI search visibility?</summary><p>GEO (generative engine optimisation) is getting AI assistants like ChatGPT, Gemini and Perplexity to mention and recommend your business when people ask for options in your category. Think of it as SEO for AI answers.</p></details>
         <details><summary>Which AI tools do you check?</summary><p>All six that matter today: ChatGPT, Gemini, Perplexity, Claude, Google AI Overviews and Google AI Mode. Each one is checked separately, because they often give different answers.</p></details>
         <details><summary>I'm not a SaaS company. Is this still useful?</summary><p>If a customer could ask an AI to recommend a product or service like yours, yes. It's most useful for software, AI and tech startups, but any business that competes on being recommended can learn a lot from it.</p></details>
+        <details><summary>Do you need access to my website or any logins?</summary><p>No. We only need your website address. We check the AI engines from the outside, the same way your customers do.</p></details>
         <details><summary>When will I get it, and in what format?</summary><p>Within 48 hours of payment, as a report on email and WhatsApp, followed by a short walkthrough with our team.</p></details>
         <details><summary>Is there a catch at ₹99?</summary><p>No. It's one payment of ₹99, with no subscription and no auto-renew. If you want help fixing what we find, we'll tell you how we can help, but there's no pressure and the report is yours either way.</p></details>
         <details><summary>Can you guarantee AI will recommend me?</summary><p>No, and be careful of anyone who does. AI answers change from one run to the next and no one controls them. What we can do is show you exactly where you stand and what is most likely to improve your chances.</p></details>
@@ -634,7 +755,7 @@ section{padding:80px 0}
   <section class="band">
     <div class="wrap">
       <h2>Every day you're not in the answer, a competitor is.</h2>
-      <p>Find out where you stand in 48 hours, for less than the price of a coffee.</p>
+      <p>Find out where you stand in 48 hours, for less than the price of a movie ticket.</p>
       <a class="btn btn--accent" href="#order" data-cta="band">Get my ₹99 AI audit <span class="arr" aria-hidden="true">→</span></a>
       <ul class="trust">
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Report in 48 hours</li>
@@ -685,7 +806,7 @@ section{padding:80px 0}
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><a class="btn btn--accent" href="#order" data-cta="sticky">Get my ₹99 AI audit <span class="arr" aria-hidden="true">→</span></a></div>
+<div class="sticky" id="sticky"><div class="sticky__t"><b>₹99</b><span>One-time · report in 48 hrs</span></div><a class="btn btn--accent" href="#order" data-cta="sticky">Get my AI audit <span class="arr" aria-hidden="true">→</span></a></div>
 
 <script>
 /* =====================================================================
@@ -782,7 +903,14 @@ var CONFIG = {
   }
   var box = $("#video"), v = parseVideo(CONFIG.VIDEO_URL);
   if (!v) {
-    box.innerHTML = '<div class="video__empty"><strong>Your video goes here</strong><span>Add VIDEO_URL in the settings</span></div>';
+    // No video yet: show an animated example of an AI answer instead of an empty box.
+    box.setAttribute("aria-label", "Illustration: an AI answer that leaves your startup out");
+    box.innerHTML = '<div class="demo" data-demo="0">' +
+      '<div class="demo__top"><span class="demo__eng"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use data-d-use href="#i-chatgpt"/></svg></span><span data-d-name>ChatGPT</span></span><em>Illustration</em></div>' +
+      '<p class="demo__q" data-d="q"><span data-q>Best CRM for a small sales team in India?</span><i class="caret" aria-hidden="true"></i></p>' +
+      '<div class="demo__ans"><span class="dots" data-d="dots" aria-hidden="true"><i></i><i></i><i></i></span>' +
+      '<ol class="demo__a"><li data-d="row"><i>#1</i>Competitor</li><li data-d="row"><i>#2</i>Incumbent</li><li data-d="row"><i>#3</i>New rival</li></ol></div>' +
+      '<p class="demo__miss" data-d="miss">✕ Your startup: not mentioned</p></div>';
   } else {
     var poster = CONFIG.VIDEO_POSTER || v.poster || "";
     var face = document.createElement("button");
@@ -814,11 +942,155 @@ var CONFIG = {
   var top = $("#top"), sticky = $("#sticky"), order = $("#order"), heroCta = $(".hero__cta");
   var heroGone = false, orderVisible = false;
   function updSticky() { sticky.classList.toggle("is-on", heroGone && !orderVisible); }
-  addEventListener("scroll", function () { top.classList.toggle("is-scrolled", scrollY > 8); }, { passive: true });
+  var topBar = $("#topBar"), ticking = false;
+  function onScroll() {
+    ticking = false;
+    top.classList.toggle("is-scrolled", scrollY > 8);
+    var max = document.documentElement.scrollHeight - innerHeight;
+    topBar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, scrollY / max) : 0) + ")";
+  }
+  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (e) { heroGone = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; updSticky(); }).observe(heroCta);
     new IntersectionObserver(function (e) { orderVisible = e[0].isIntersecting; updSticky(); }, { threshold: 0.15 }).observe(order);
   }
+
+  /* ---------- Motion: reveal on scroll, counters, animated examples ----------
+     Everything here is decoration. Without it (old browser, or the visitor asked for
+     reduced motion) the page shows complete and still. */
+  var REDUCE = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var HAS_IO = "IntersectionObserver" in window;
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function onSeen(el, fn, threshold) {
+    if (!el) return;
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); fn(el); } }, { threshold: threshold || 0.3 });
+    io.observe(el);
+  }
+  function countUp(el) {
+    var m = el.textContent.match(/^(\D*)(\d+)(.*)$/);
+    if (!m) return;
+    var end = +m[2], t0 = 0, dur = 1100;
+    (function step(ts) {
+      if (!t0) t0 = ts || performance.now();
+      var p = Math.min(1, ((ts || t0) - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = m[1] + Math.round(end * eased) + m[3];
+      if (p < 1) requestAnimationFrame(step);
+    })();
+  }
+
+  // An AI answer that types itself out: the question, three other names, then "not mentioned".
+  var ENGINES = [["ChatGPT", "i-chatgpt"], ["Gemini", "i-gemini"], ["Perplexity", "i-perplexity"], ["Claude", "i-claude"]];
+  var QUESTIONS = [
+    "Best CRM for a small sales team in India?",
+    "Which payroll software should a 20-person startup use?",
+    "Best invoicing tool with GST support?",
+    "Top AI customer support tool for a D2C brand?"
+  ];
+  function runDemo(root, i) {
+    var use = root.querySelector("[data-d-use]"), name = root.querySelector("[data-d-name]"), txt = root.querySelector("[data-q]");
+    var q = root.querySelector('[data-d="q"]'), dots = root.querySelector('[data-d="dots"]');
+    var intro = root.querySelector('[data-d="intro"]'), miss = root.querySelector('[data-d="miss"]');
+    var rows = [].slice.call(root.querySelectorAll('[data-d="row"]')), visible = false;
+    if (!use || !txt || !q || !miss) return;
+    root.classList.add("is-anim");
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.35 }).observe(root);
+    function ready() { return new Promise(function (r) { (function chk() { if (visible && !document.hidden) r(); else setTimeout(chk, 300); })(); }); }
+    function on(el) { if (el) el.classList.add("on"); }
+    function off(el) { if (el) el.classList.remove("on"); }
+    (async function loop() {
+      for (;;) {
+        await ready();
+        var e = ENGINES[i % ENGINES.length], text = QUESTIONS[i % QUESTIONS.length]; i++;
+        use.setAttribute("href", "#" + e[1]); name.textContent = e[0];
+        txt.textContent = ""; on(q);
+        for (var c = 1; c <= text.length; c++) {
+          txt.textContent = text.slice(0, c);
+          await wait(text.charAt(c - 1) === " " ? 60 : 26 + Math.random() * 34);
+        }
+        await wait(350); on(dots); await wait(1100); off(dots);
+        if (intro) { on(intro); await wait(320); }
+        for (var r = 0; r < rows.length; r++) { on(rows[r]); await wait(380); }
+        await wait(300); on(miss);
+        await wait(3400);
+        [q, intro, miss].concat(rows).forEach(off);
+        await wait(500);
+      }
+    })();
+  }
+
+  if (HAS_IO && !REDUCE) {
+    // Sections fade up as they come onto the screen (only those below the first screen)
+    var rvIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        rvIO.unobserve(el);
+        el.classList.add("in");
+        setTimeout(function () { el.classList.remove("rv", "in"); el.style.removeProperty("--d"); }, 1600);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    var groups = new Map();
+    document.querySelectorAll(".head,.split .copy,.chat,.stat,.src,.item,.report,.why,.fit__col,.step,.order__pitch,.form,.pr,.founder,.faq details,.band h2,.band p,.band .trust").forEach(function (el) {
+      if (el.getBoundingClientRect().top < innerHeight * 0.9) return;
+      var k = groups.get(el.parentNode) || 0;
+      groups.set(el.parentNode, k + 1);
+      el.style.setProperty("--d", Math.min(k, 5) * 70 + "ms");
+      el.classList.add("rv");
+      rvIO.observe(el);
+    });
+
+    // Numbers count up
+    document.querySelectorAll("[data-count]").forEach(function (el) { onSeen(el, countUp, 0.6); });
+
+    // Price bars grow
+    var cmp = $("#cmp");
+    if (cmp) { cmp.classList.add("cmp--wait"); onSeen(cmp, function () { cmp.classList.remove("cmp--wait"); }, 0.4); }
+
+    // Sample report fills in engine by engine
+    var rep = $(".report");
+    if (rep) {
+      var ems = [].slice.call(rep.querySelectorAll(".row em")), scoreB = rep.querySelector(".score b");
+      var tail = [].slice.call(rep.querySelectorAll(".rp"));
+      var finals = ems.map(function (em) { return { t: em.textContent, c: em.className }; });
+      ems.forEach(function (em) { em.textContent = "Checking…"; em.className = "chk"; });
+      scoreB.textContent = "0/" + ems.length;
+      tail.forEach(function (t) { t.classList.add("rp-hide"); });
+      onSeen(rep, async function () {
+        var hits = 0;
+        await wait(500);
+        for (var k = 0; k < ems.length; k++) {
+          await wait(430);
+          ems[k].textContent = finals[k].t; ems[k].className = finals[k].c + " pop";
+          if (finals[k].c === "y") { hits++; scoreB.textContent = hits + "/" + ems.length; }
+        }
+        for (var j = 0; j < tail.length; j++) { await wait(160); tail[j].classList.remove("rp-hide"); }
+      }, 0.3);
+    }
+
+    // AI engine logos: slow moving strip
+    var engines = $("#engines"), track = engines && engines.firstElementChild;
+    if (track) {
+      [].slice.call(track.children).forEach(function (chip) {
+        var copy = chip.cloneNode(true);
+        copy.setAttribute("aria-hidden", "true");
+        track.appendChild(copy);
+      });
+      engines.classList.add("is-marquee");
+    }
+
+    // Animated AI answers
+    document.querySelectorAll("[data-demo]").forEach(function (el) { runDemo(el, +el.getAttribute("data-demo") || 0); });
+  }
+
+  /* ---------- Buttons that lead to the form ---------- */
+  document.querySelectorAll("[data-cta]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      track("CTAClick", { place: a.getAttribute("data-cta") });
+      var card = $("#formCard");
+      card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+    });
+  });
 
   /* ---------- Back to top ---------- */
   document.querySelectorAll("[data-totop]").forEach(function (a) {
@@ -841,6 +1113,25 @@ var CONFIG = {
     return false;
   }
   function show(id) { form.style.display = "none"; $("#doneSaved").classList.remove("is-on"); $(id).classList.add("is-on"); }
+
+  // A green tick as each field becomes valid; the button pulses once everything is ready.
+  var checks = {
+    website: function (x) { return /^https?:\/\/[^\s.]+\.[^\s]{2,}/i.test(normSite(x)); },
+    full_name: function (x) { return clean(x, 120).length > 1; },
+    email: function (x) { return EMAIL_RE.test(clean(x, 254)); },
+    phone: function (x) { return /^[6-9]\d{9}$/.test(String(x).replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "")); }
+  };
+  function refreshTicks() {
+    var all = true;
+    Object.keys(checks).forEach(function (name) {
+      var ok = checks[name](form[name].value);
+      form[name].closest(".field").classList.toggle("ok", ok);
+      if (!ok) all = false;
+    });
+    btn.classList.toggle("ready", all && !!form.stage.value);
+  }
+  form.addEventListener("input", refreshTicks);
+  form.addEventListener("change", refreshTicks);
 
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
