@@ -15,9 +15,12 @@ const WEBHOOK_SECRET = Deno.env.get("RAZORPAY_WEBHOOK_SECRET") ?? "";
 const PRICE_INR = 99;
 const AMOUNT_PAISE = PRICE_INR * 100;
 const ALLOWED_ORIGINS = [
-  "https://audit.postsearchlabs.com",
+  "https://postsearchlabs.com",          // main site: the audit order form on the home page
+  "https://www.postsearchlabs.com",
+  "https://audit.postsearchlabs.com",    // India ads landing page
   "https://buildwithayanc-png.github.io",
   "http://localhost:5178",
+  "http://localhost:5179",
 ];
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
