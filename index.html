@@ -139,11 +139,18 @@ section{padding:80px 0}
 .fix{margin-top:8px;padding:12px 14px;border-left:3px solid #FF8A65;border-radius:0 10px 10px 0;background:#161616;font-size:14px;color:#E5E5E5}
 
 /* Why ₹99 */
-.why{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;max-width:960px;margin:0 auto;padding:40px;border-radius:24px;background:linear-gradient(135deg,#FFF1EA,#FFE3D6)}
-.why__price{font:800 clamp(72px,12vw,120px)/.9 var(--display);letter-spacing:-.04em;color:var(--accent)}
-.why__price small{display:block;margin-top:10px;font:600 14px/1.3 var(--body);letter-spacing:0;color:var(--accent-ink)}
-.why h2{font-size:clamp(24px,3.4vw,34px)}
+.why{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:32px 44px;align-items:center;max-width:1000px;margin:0 auto;padding:44px;border-radius:28px;background:linear-gradient(135deg,#FFF4EE,#FFE3D6);box-shadow:0 30px 70px -44px rgba(201,58,23,.45),0 0 0 1px rgba(242,84,45,.1)}
+.why::before{content:"";position:absolute;z-index:-1;right:-140px;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(242,84,45,.2),rgba(242,84,45,0))}
+.why__price{text-align:center;font:800 clamp(76px,11vw,124px)/.9 var(--display);letter-spacing:-.04em;color:var(--accent)}
+.why__price small{display:block;width:fit-content;margin:14px auto 0;padding:7px 13px;border-radius:999px;background:#fff;font:600 13px/1.2 var(--body);letter-spacing:0;color:var(--accent-ink);box-shadow:0 1px 2px rgba(10,10,10,.06)}
+.why h2{margin-top:12px;font-size:clamp(24px,3.2vw,34px)}
 .why p{margin-top:12px;color:#3D3D3D;font-size:17px}
+.why__reasons{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.why__r{padding:22px;border:1px solid rgba(242,84,45,.16);border-radius:18px;background:rgba(255,255,255,.78);text-align:left}
+.why__r b{display:inline-grid;place-items:center;min-width:38px;height:28px;padding:0 9px;border-radius:999px;background:var(--accent);color:#fff;font:700 13px/1 var(--body);letter-spacing:.02em}
+.why__r h3{margin-top:14px;font-size:18px}
+.why__r p{margin-top:6px;font-size:15px;line-height:1.55}
+.why__cta{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px;font-size:14px;color:#5E4B43}
 
 /* Fit */
 .fit{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:960px;margin:0 auto}
@@ -289,8 +296,8 @@ section{padding:80px 0}
 
 /* Cards lift on hover */
 @media (hover:hover){
-  .item,.stat,.step,.pr,.fit__col{transition:transform .25s,box-shadow .25s,border-color .25s}
-  .item:hover,.stat:hover,.step:hover,.pr:hover,.fit__col:hover{transform:translateY(-3px);border-color:#DCDCDC;box-shadow:0 18px 40px -28px rgba(10,10,10,.35)}
+  .item,.stat,.step,.pr,.fit__col,.why__r{transition:transform .25s,box-shadow .25s,border-color .25s}
+  .item:hover,.stat:hover,.step:hover,.pr:hover,.fit__col:hover,.why__r:hover{transform:translateY(-3px);border-color:#DCDCDC;box-shadow:0 18px 40px -28px rgba(10,10,10,.35)}
 }
 
 /* Reveal on scroll (class added by the script, so the page is complete without it) */
@@ -346,20 +353,6 @@ section{padding:80px 0}
 .rp{transition:opacity .45s,transform .45s}
 .rp.rp-hide{opacity:0;transform:translateY(8px)}
 
-/* Price comparison */
-.cmp{margin-top:22px;display:grid;gap:9px;text-align:left}
-.cmp__t{font:600 13px/1 var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--accent-ink)}
-.why .cmp__t{margin-top:0;font:600 13px/1 var(--body);color:var(--accent-ink)}
-.why .cmp__n{margin-top:0;font-size:12.5px;color:#6B6B6B}
-.cmp__r{display:grid;grid-template-columns:168px 1fr 58px;align-items:center;gap:12px;font-size:14.5px;color:#3D3D3D}
-.cmp__r>div{height:10px;border-radius:99px;background:rgba(10,10,10,.08);overflow:hidden}
-.cmp__r i{display:block;width:var(--w);height:100%;border-radius:inherit;background:#B5ACA7;transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
-.cmp__r b{text-align:right;font-weight:600;white-space:nowrap}
-.cmp__r--us{font-weight:600;color:var(--ink)}
-.cmp__r--us i{background:var(--accent)}
-.cmp__r--us b{color:var(--accent-ink);font-weight:800}
-.cmp--wait .cmp__r i{transform:scaleX(0)}
-.cmp__n{font-size:12.5px;color:#6B6B6B}
 
 /* Hero: start with your website */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -419,10 +412,12 @@ section{padding:80px 0}
   .eng svg{width:20px;height:20px}
   .stats,.steps,.fit,.princ{grid-template-columns:1fr}
   .grid2{grid-template-columns:1fr;gap:0}
-  .why{grid-template-columns:1fr;gap:18px;padding:28px;text-align:center}
+  .why{grid-template-columns:1fr;gap:22px;padding:28px 20px;text-align:center}
+  .why__reasons{grid-template-columns:1fr;gap:12px}
+  .why__r{padding:18px}
+  .why__cta .btn{width:100%}
   .form,.report{padding:20px}
   .head p,.split .copy>p{font-size:16.5px}
-  .cmp__r{grid-template-columns:112px 1fr 50px;gap:9px;font-size:13px}
   .hstart .l{display:none}
   .hstart .s{display:inline}
   .hstart input{padding-left:14px}
@@ -587,17 +582,19 @@ section{padding:80px 0}
     <div class="wrap">
       <div class="why">
         <div class="why__price"><span data-count>₹99</span><small>one-time · no subscription</small></div>
-        <div>
-          <h2>Why just ₹99? Because finding out where you stand shouldn't need an agency retainer.</h2>
-          <p>Most founders have no idea what AI says about them. ₹99 makes it an easy yes, and keeps our time for founders who'll act on it. The report is yours to keep, whether or not you ever work with us.</p>
-          <div class="cmp" id="cmp" aria-label="How ₹99 compares with everyday spends">
-            <p class="cmp__t">₹99 is less than</p>
-            <div class="cmp__r"><span>A café coffee</span><div><i style="--w:62%"></i></div><b>~₹250</b></div>
-            <div class="cmp__r"><span>A movie ticket</span><div><i style="--w:75%;--d:120ms"></i></div><b>~₹300</b></div>
-            <div class="cmp__r"><span>One food delivery order</span><div><i style="--w:100%;--d:240ms"></i></div><b>~₹400</b></div>
-            <div class="cmp__r cmp__r--us"><span>Your AI audit</span><div><i style="--w:25%;--d:420ms"></i></div><b>₹99</b></div>
-            <p class="cmp__n">Typical big-city prices, shown for scale.</p>
-          </div>
+        <div class="why__lead">
+          <span class="kicker">Why just ₹99?</span>
+          <h2>Finding out where you stand shouldn't need an agency retainer.</h2>
+          <p>Most founders have no idea what AI says about them. We'd rather show you than tell you, so we made the first step an easy yes.</p>
+        </div>
+        <div class="why__reasons">
+          <div class="why__r"><b>01</b><h3>It's how we introduce ourselves</h3><p>We'd rather show you real work than send a sales deck. If the audit helps, you can ask us to fix what it finds, or simply use it yourself.</p></div>
+          <div class="why__r"><b>02</b><h3>A small price keeps it serious</h3><p>₹99 keeps our time for founders who will act on the report. That's how every audit gets a real person's attention.</p></div>
+          <div class="why__r"><b>03</b><h3>No strings attached</h3><p>One payment. No subscription, no auto-renew. The report is yours to keep, whether or not you ever work with us.</p></div>
+        </div>
+        <div class="why__cta">
+          <a class="btn btn--accent" href="#order" data-cta="why">Get my ₹99 AI audit <span class="arr" aria-hidden="true">→</span></a>
+          <span>Report in 48 hours · checked by a human</span>
         </div>
       </div>
     </div>
@@ -1064,9 +1061,6 @@ var CONFIG = {
     // Numbers count up
     document.querySelectorAll("[data-count]").forEach(function (el) { onSeen(el, countUp, 0.6); });
 
-    // Price bars grow
-    var cmp = $("#cmp");
-    if (cmp) { cmp.classList.add("cmp--wait"); onSeen(cmp, function () { cmp.classList.remove("cmp--wait"); }, 0.4); }
 
     // Sample report fills in engine by engine
     var rep = $(".report");
