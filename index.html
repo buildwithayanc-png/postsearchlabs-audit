@@ -361,6 +361,22 @@ section{padding:80px 0}
 .cmp--wait .cmp__r i{transform:scaleX(0)}
 .cmp__n{font-size:12.5px;color:#6B6B6B}
 
+/* Hero: start with your website */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hstart{display:flex;align-items:center;gap:6px;width:min(100%,560px);padding:6px;border:1.5px solid #E2E2E2;border-radius:999px;background:#fff;box-shadow:0 14px 34px -18px rgba(10,10,10,.4);transition:border-color .2s,box-shadow .2s}
+.hstart:focus-within{border-color:var(--ink);box-shadow:0 0 0 4px rgba(242,84,45,.18),0 14px 34px -18px rgba(10,10,10,.4)}
+.hstart input{flex:1;min-width:0;height:48px;padding:0 6px 0 18px;border:0;outline:0;background:transparent;color:var(--ink);font:16px var(--body);text-align:left}
+.hstart input::placeholder{color:#8E8E8E}
+.hero__cta .hstart .btn{flex:none;width:auto;min-height:48px;padding:0 22px;font-size:16px}
+.hstart .s{display:none}
+.hstart.bad{border-color:var(--err);animation:shake .45s}
+.hstart__err{min-height:0;margin:-4px 0 0;color:var(--err);font-size:13.5px}
+.hstart__err:empty{display:none}
+
+/* Order form in two steps: website first, then the rest */
+.is-step1 .more{display:none}
+.more--in{animation:rise .5s cubic-bezier(.2,.7,.2,1)}
+
 /* Form polish */
 .field.ok input{border-color:#8FD0A5;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23E7F6EC'/%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23137A3E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 12px center/20px no-repeat}
 .form.flash{animation:flash 1.5s ease .45s}
@@ -407,6 +423,10 @@ section{padding:80px 0}
   .form,.report{padding:20px}
   .head p,.split .copy>p{font-size:16.5px}
   .cmp__r{grid-template-columns:112px 1fr 50px;gap:9px;font-size:13px}
+  .hstart .l{display:none}
+  .hstart .s{display:inline}
+  .hstart input{padding-left:14px}
+  .hero__cta .hstart .btn{padding:0 16px;font-size:15px;gap:7px}
   .founder{flex-direction:column;align-items:flex-start;gap:14px;padding:20px}
   .sticky{display:flex}
   .foot{padding-bottom:76px}
@@ -458,7 +478,12 @@ section{padding:80px 0}
       <div class="video" id="video" aria-label="Video: how AI decides which startups to recommend"></div>
 
       <div class="hero__cta">
-        <a class="btn btn--accent" href="#order" data-cta="hero">Get my ₹99 AI audit <span class="arr" aria-hidden="true">→</span></a>
+        <form class="hstart" id="heroStart" novalidate onsubmit="return false">
+          <label class="vh" for="heroSite">Your company website</label>
+          <input id="heroSite" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourstartup.com" maxlength="300">
+          <button class="btn btn--accent" type="submit"><span class="l">Get my ₹99 AI audit</span><span class="s">Get ₹99 audit</span> <span class="arr" aria-hidden="true">→</span></button>
+        </form>
+        <p class="hstart__err" id="heroErr" role="alert"></p>
         <ul class="trust">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Report in 48 hours</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Checked by a human</li>
@@ -644,12 +669,13 @@ section{padding:80px 0}
         <form id="orderForm" novalidate onsubmit="return false">
           <h3>Start your ₹99 audit</h3>
           <p class="sub">Takes about a minute. No logins or passwords needed.</p>
-          <div class="progress" aria-hidden="true"><span class="on">1. Your details</span><span>2. Pay ₹99</span><span>3. Report in 48h</span></div>
+          <div class="progress" aria-hidden="true"><span class="on">1. Your website</span><span>2. Your details</span><span>3. Pay ₹99</span></div>
 
           <div class="field">
             <label for="website">Company website</label>
             <input id="website" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourstartup.com" required maxlength="300">
           </div>
+          <div class="more" id="more">
           <div class="grid2">
             <div class="field">
               <label for="full_name">Full name</label>
@@ -680,6 +706,7 @@ section{padding:80px 0}
           <div class="field">
             <label for="product">What does your product do? <em>(optional, one line)</em></label>
             <input id="product" name="product" type="text" placeholder="e.g. Invoicing software for freelancers" maxlength="300">
+          </div>
           </div>
           <div class="hp" aria-hidden="true"><label for="company_fax">Leave this empty</label><input id="company_fax" name="company_fax" type="text" tabindex="-1" autocomplete="off"></div>
 
@@ -1122,14 +1149,60 @@ var CONFIG = {
       form[name].closest(".field").classList.toggle("ok", ok);
       if (!ok) all = false;
     });
-    btn.classList.toggle("ready", all && !!form.stage.value);
+    var step1 = form.classList.contains("is-step1");
+    btn.classList.toggle("ready", step1 ? checks.website(form.website.value) : all && !!form.stage.value);
   }
   form.addEventListener("input", refreshTicks);
   form.addEventListener("change", refreshTicks);
 
+  /* Two steps: the website first, then the rest. Without this script the whole form simply shows. */
+  var more = $("#more"), stepTabs = form.querySelectorAll(".progress span");
+  function setStep(n) {
+    form.classList.toggle("is-step1", n === 1);
+    label.textContent = n === 1 ? "Continue" : "Continue to pay ₹99";
+    if (stepTabs[1]) stepTabs[1].classList.toggle("on", n === 2);
+    refreshTicks();
+  }
+  function toStep2(focus) {
+    if (!form.classList.contains("is-step1")) return;
+    setStep(2);
+    more.classList.add("more--in");
+    if (focus) setTimeout(function () { form.full_name.focus({ preventScroll: true }); }, 350);
+  }
+  if (more) setStep(1);
+
+  // The website box in the hero starts the same form: it fills the website in and opens step two.
+  var heroStart = $("#heroStart"), heroSite = $("#heroSite"), heroErr = $("#heroErr");
+  if (heroStart) heroStart.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var site = clean(heroSite.value, 300);
+    track("CTAClick", { place: "hero" });
+    heroStart.classList.remove("bad");
+    if (site && !checks.website(site)) {
+      void heroStart.offsetWidth; heroStart.classList.add("bad");
+      heroSite.setAttribute("aria-invalid", "true");
+      heroErr.textContent = "Please enter your website, for example yourstartup.com";
+      heroSite.focus();
+      return;
+    }
+    heroSite.removeAttribute("aria-invalid"); heroErr.textContent = "";
+    if (site) { form.website.value = site; toStep2(false); track("FormStep", { step: "website", from: "hero" }); }
+    var card = $("#formCard");
+    card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+    window.scrollTo({ top: card.getBoundingClientRect().top + scrollY - 80, behavior: "smooth" });
+    setTimeout(function () { (site ? form.full_name : form.website).focus({ preventScroll: true }); }, 700);
+  });
+
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     if (form.company_fax.value) return; // bot
+    if (form.classList.contains("is-step1")) {
+      if (!checks.website(form.website.value)) return fail("Please enter your website, for example yourstartup.com", form.website);
+      fail("");
+      track("FormStep", { step: "website", from: "form" });
+      toStep2(true);
+      return;
+    }
     var digits = form.phone.value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
     var data = {
       website: normSite(form.website.value),

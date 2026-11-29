@@ -29,7 +29,7 @@ The Razorpay payment window opens on this page: UPI QR on desktop, GPay / PhoneP
 
 ## Flow and tracking
 
-1. Visitor fills the form → the order is saved to Supabase → `Lead` event.
+1. Visitor enters their website (in the hero box or in step one of the form), then their details in step two → the order is saved to Supabase → `Lead` event. Reaching step two sends a `FormStep` event.
 2. The Razorpay payment window opens → `InitiateCheckout` event.
 3. Payment succeeds and is verified → order marked `paid` → thank-you message → `Purchase` event (₹99, once per visit).
 
