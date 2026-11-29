@@ -1189,6 +1189,16 @@ var CONFIG = {
   }
   if (more) setStep(1);
 
+  // Arriving from the main website with the site already typed: fill it in and go to the form.
+  var siteFromLink = clean(params.get("site"), 300);
+  if (siteFromLink && checks.website(siteFromLink)) {
+    form.website.value = siteFromLink; toStep2(false);
+    var jumpToForm = function () { window.scrollTo({ top: $("#formCard").getBoundingClientRect().top + scrollY - 80, behavior: "instant" }); };
+    if (document.readyState === "complete") jumpToForm(); else addEventListener("load", jumpToForm);
+    params.delete("site");
+    try { history.replaceState(null, "", location.pathname + (params.toString() ? "?" + params.toString() : "") + location.hash); } catch (e) {}
+  }
+
   // The website box in the hero starts the same form: it fills the website in and opens step two.
   var heroStart = $("#heroStart"), heroSite = $("#heroSite"), heroErr = $("#heroErr");
   if (heroStart) heroStart.addEventListener("submit", function (ev) {
