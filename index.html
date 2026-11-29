@@ -1063,12 +1063,12 @@ var CONFIG = {
     }
 
     // AI engine logos: slow moving strip
-    var engines = $("#engines"), track = engines && engines.firstElementChild;
-    if (track) {
-      [].slice.call(track.children).forEach(function (chip) {
+    var engines = $("#engines"), strip = engines && engines.firstElementChild;
+    if (strip) {
+      [].slice.call(strip.children).forEach(function (chip) {
         var copy = chip.cloneNode(true);
         copy.setAttribute("aria-hidden", "true");
-        track.appendChild(copy);
+        strip.appendChild(copy);
       });
       engines.classList.add("is-marquee");
     }
