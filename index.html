@@ -94,9 +94,15 @@ p{margin:0}
 .proof small{display:block;margin-top:3px;font-size:12.5px;line-height:1.2;color:var(--muted);white-space:nowrap}
 .hero .lede{max-width:62ch;margin:22px auto 0;color:var(--muted);font-size:clamp(16px,2.1vw,19px)}
 .engines-t{margin-top:34px;font:600 13px/1 var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.engines{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px auto 0;max-width:820px}
-.eng{display:inline-flex;align-items:center;gap:9px;padding:9px 16px 9px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 15px/1 var(--body);box-shadow:0 1px 2px rgba(10,10,10,.04)}
+.engines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:690px;margin:16px auto 0}
+.eng{position:relative;display:flex;align-items:center;gap:10px;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font:600 15px/1.2 var(--body);text-align:left;box-shadow:0 1px 2px rgba(10,10,10,.04);transition:border-color .3s,box-shadow .3s,transform .3s}
 .eng svg{width:22px;height:22px;flex:none}
+.eng__n{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eng__ok{position:absolute;top:-8px;right:-8px;display:grid;place-items:center;width:22px;height:22px;border:2px solid #fff;border-radius:50%;background:var(--ok);color:#fff;opacity:0;transform:scale(.4);transition:opacity .25s,transform .35s cubic-bezier(.2,1.5,.4,1)}
+.eng .eng__ok svg{width:12px;height:12px}
+.eng.is-scan{border-color:var(--accent);box-shadow:0 0 0 3px rgba(242,84,45,.14),0 12px 24px -14px rgba(242,84,45,.65);transform:translateY(-2px)}
+.eng.is-done{border-color:#BFE3CB}
+.eng.is-done .eng__ok{opacity:1;transform:none}
 
 /* Sections */
 section{padding:80px 0}
@@ -311,13 +317,6 @@ section{padding:80px 0}
 .rv{opacity:0;transform:translateY(20px);transition:opacity .65s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .65s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
 .rv.in{opacity:1;transform:none}
 
-/* AI engines: slow moving strip */
-.engines__track{display:contents}
-.engines.is-marquee{display:block;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.engines.is-marquee .engines__track{display:flex;gap:10px;width:max-content;padding:2px 0;animation:marq 28s linear infinite}
-.engines.is-marquee:hover .engines__track{animation-play-state:paused}
-.engines.is-marquee .eng{flex:none;white-space:nowrap}
-@keyframes marq{to{transform:translateX(calc(-50% - 5px))}}
 
 /* Animated AI answer (problem section) */
 .caret,.dots{display:none}
@@ -420,8 +419,10 @@ section{padding:80px 0}
   .proof small{font-size:11px}
   .hero .lede{margin-top:18px;font-size:16px}
   .engines-t{margin-top:26px}
-  .eng{padding:8px 13px 8px 10px;font-size:14px}
+  .engines{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .eng{gap:8px;padding:11px 12px;font-size:14px}
   .eng svg{width:20px;height:20px}
+  .eng .g{display:none}
   .stats,.steps,.fit,.princ{grid-template-columns:1fr}
   .grid2{grid-template-columns:1fr;gap:0}
   .why{grid-template-columns:1fr;gap:22px;padding:28px 20px;text-align:center}
@@ -501,14 +502,14 @@ section{padding:80px 0}
       <p class="lede">Your customers have stopped Googling. They ask AI, and AI names only a few brands. In 48 hours, see exactly what it says about you, who it picks instead, and the 3 fixes that change it. All for ₹99.</p>
 
       <p class="engines-t">We check your startup on all 6 AI engines</p>
-      <div class="engines" id="engines"><div class="engines__track">
-        <span class="eng"><svg aria-hidden="true"><use href="#i-chatgpt"/></svg>ChatGPT</span>
-        <span class="eng"><svg aria-hidden="true"><use href="#i-google"/></svg>Google AI Overviews</span>
-        <span class="eng"><svg aria-hidden="true"><use href="#i-gemini"/></svg>Gemini</span>
-        <span class="eng"><svg aria-hidden="true"><use href="#i-perplexity"/></svg>Perplexity</span>
-        <span class="eng"><svg aria-hidden="true"><use href="#i-google"/></svg>Google AI Mode</span>
-        <span class="eng"><svg aria-hidden="true"><use href="#i-claude"/></svg>Claude</span>
-      </div></div>
+      <div class="engines" id="engines">
+        <span class="eng"><svg aria-hidden="true"><use href="#i-chatgpt"/></svg><span class="eng__n">ChatGPT</span><span class="eng__ok" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-check"/></svg></span></span>
+        <span class="eng"><svg aria-hidden="true"><use href="#i-google"/></svg><span class="eng__n"><span class="g">Google </span>AI Overviews</span><span class="eng__ok" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-check"/></svg></span></span>
+        <span class="eng"><svg aria-hidden="true"><use href="#i-gemini"/></svg><span class="eng__n">Gemini</span><span class="eng__ok" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-check"/></svg></span></span>
+        <span class="eng"><svg aria-hidden="true"><use href="#i-perplexity"/></svg><span class="eng__n">Perplexity</span><span class="eng__ok" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-check"/></svg></span></span>
+        <span class="eng"><svg aria-hidden="true"><use href="#i-claude"/></svg><span class="eng__n">Claude</span><span class="eng__ok" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-check"/></svg></span></span>
+        <span class="eng"><svg aria-hidden="true"><use href="#i-google"/></svg><span class="eng__n"><span class="g">Google </span>AI Mode</span><span class="eng__ok" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-check"/></svg></span></span>
+      </div>
     </div>
   </section>
 
@@ -1095,15 +1096,26 @@ var CONFIG = {
       }, 0.3);
     }
 
-    // AI engine logos: slow moving strip
-    var engines = $("#engines"), strip = engines && engines.firstElementChild;
-    if (strip) {
-      [].slice.call(strip.children).forEach(function (chip) {
-        var copy = chip.cloneNode(true);
-        copy.setAttribute("aria-hidden", "true");
-        strip.appendChild(copy);
-      });
-      engines.classList.add("is-marquee");
+    // AI engine cards: each one lights up and gets a tick in turn, then the round starts again
+    var engineCards = [].slice.call(document.querySelectorAll("#engines .eng"));
+    if (engineCards.length) {
+      var enginesSeen = false;
+      new IntersectionObserver(function (es) { enginesSeen = es[0].isIntersecting; }, { threshold: 0.4 }).observe($("#engines"));
+      (async function checkRound() {
+        for (;;) {
+          while (!enginesSeen || document.hidden) await wait(300);
+          for (var e = 0; e < engineCards.length; e++) {
+            engineCards[e].classList.add("is-scan");
+            await wait(620);
+            engineCards[e].classList.remove("is-scan");
+            engineCards[e].classList.add("is-done");
+            await wait(160);
+          }
+          await wait(2800);
+          engineCards.forEach(function (card) { card.classList.remove("is-done"); });
+          await wait(700);
+        }
+      })();
     }
 
     // Animated AI answers
