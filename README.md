@@ -1,4 +1,4 @@
-# PostSearchLabs ₹99 AI Visibility Audit: ads landing page
+# PostSearchLabs AI visibility audit: ads landing page (not indexed)
 
 A single page for ad traffic, kept apart from postsearchlabs.com. It is served by GitHub Pages from this repo, so it lives on its own address, not on the main domain. The logo and footer link back to the main website.
 
@@ -31,7 +31,7 @@ The Razorpay payment window opens on this page: UPI QR on desktop, GPay / PhoneP
 
 1. Visitor enters their website (in the hero box or in step one of the form), then their details in step two → the order is saved to Supabase → `Lead` event. Reaching step two sends a `FormStep` event.
 2. The Razorpay payment window opens → `InitiateCheckout` event.
-3. Payment succeeds and is verified → order marked `paid` → thank-you message → `Purchase` event (₹99, once per visit).
+3. Payment succeeds and is verified → order marked `paid` → thank-you message → `Purchase` event (once per visit).
 
 UTM tags, `gclid` and `fbclid` from the ad link are saved with each order.
 
