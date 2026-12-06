@@ -707,7 +707,7 @@ section{padding:80px 0}
           <div class="grid2">
             <div class="field">
               <label for="phone">WhatsApp number</label>
-              <div class="phone"><span>+91</span><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98765 43210" required maxlength="14"></div>
+              <div class="phone"><span>+91</span><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98765 43210" required maxlength="24"></div>
             </div>
             <div class="field">
               <label for="stage">Company stage</label>
@@ -1152,6 +1152,22 @@ var CONFIG = {
 
   /* ---------- Order form ---------- */
   var form = $("#orderForm"), btn = $("#payBtn"), label = $("#payLabel"), err = $("#formErr");
+
+  // Indian mobile number as 10 digits. Phones often autofill or paste "+91 96411 07973", "0091...",
+  // "09641107973" or "+91-96411-07973", so drop the country code or leading 0 before keeping 10 digits.
+  function phoneDigits(v) {
+    var d = String(v || "").replace(/\D/g, "");
+    if (d.length > 10) d = d.replace(/^(0091|91|0)/, "");
+    return d.slice(0, 10);
+  }
+  // Tidy the field as soon as an autofilled or pasted number lands, so the visitor sees what we will save.
+  form.phone.addEventListener("input", function () {
+    var v = form.phone.value, d = v.replace(/\D/g, "");
+    if (/[^\d\s]/.test(v) || d.length > 10) {
+      d = phoneDigits(v);
+      form.phone.value = d.length > 5 ? d.slice(0, 5) + " " + d.slice(5) : d;
+    }
+  });
   var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
   function clean(x, max) { return String(x || "").trim().replace(/\s+/g, " ").slice(0, max); }
   function normSite(x) { x = clean(x, 300); if (x && !/^https?:\/\//i.test(x)) x = "https://" + x; return x; }
@@ -1168,7 +1184,7 @@ var CONFIG = {
     website: function (x) { return /^https?:\/\/[^\s.]+\.[^\s]{2,}/i.test(normSite(x)); },
     full_name: function (x) { return clean(x, 120).length > 1; },
     email: function (x) { return EMAIL_RE.test(clean(x, 254)); },
-    phone: function (x) { return /^[6-9]\d{9}$/.test(String(x).replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "")); }
+    phone: function (x) { return /^[6-9]\d{9}$/.test(phoneDigits(x)); }
   };
   function refreshTicks() {
     var all = true;
@@ -1241,7 +1257,7 @@ var CONFIG = {
       toStep2(true);
       return;
     }
-    var digits = form.phone.value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
+    var digits = phoneDigits(form.phone.value);
     var data = {
       website: normSite(form.website.value),
       full_name: clean(form.full_name.value, 120),
