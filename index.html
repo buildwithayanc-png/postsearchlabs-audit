@@ -442,6 +442,32 @@ section{padding:80px 0}
 }
 @media (max-width:360px){ .hero h1{font-size:24px} .top .btn{display:none} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* SaaS-only highlight (2026-12-07) */
+.only-pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--ink);color:#fff;font:600 14px/1.2 var(--body);letter-spacing:.02em;box-shadow:0 10px 24px -14px rgba(10,10,10,.6)}
+.only-pill b{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+.only-pill b::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+.only{padding:0;margin-top:-8px}
+.only__box{display:grid;grid-template-columns:1fr 1.25fr;gap:32px;align-items:center;padding:28px 32px;border-radius:20px;background:var(--ink);color:#fff;text-align:left;box-shadow:0 24px 50px -30px rgba(10,10,10,.55)}
+.only__k{margin:0 0 8px;font:600 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#FF8A65}
+.only__h{margin:0;font:700 clamp(24px,3vw,34px)/1.12 var(--display,var(--body));letter-spacing:-.02em;color:#fff}
+.only__h span{color:#FF8A65}
+.only__p{margin:10px 0 0;color:#BDBDBD;font-size:15.5px;line-height:1.5}
+.only__lists{display:grid;gap:14px}
+.only__row{display:flex;flex-wrap:wrap;gap:8px}
+.only__chip{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;font-size:13.5px;line-height:1.1;border:1px solid #333}
+.only__chip svg{width:15px;height:15px;flex:none}
+.only__chip--yes{background:rgba(242,84,45,.16);border-color:rgba(255,138,101,.45);color:#fff}
+.only__chip--yes svg{color:#FF8A65}
+.only__chip--no{color:#9A9A9A;text-decoration:line-through;text-decoration-color:rgba(255,255,255,.35)}
+.only__chip--no svg{color:#777}
+.form__only{display:block;margin:0 0 12px;line-height:1.45;padding:10px 14px;border-radius:12px;background:var(--soft);border:1px solid #F1D9CF;font-size:14px;color:var(--ink)}
+.form__only b{color:var(--accent-ink)}
+@media (max-width:720px){
+  .only__box{grid-template-columns:1fr;gap:20px;padding:22px 20px}
+  .only-pill{font-size:12px;gap:8px;padding:6px 6px 6px 12px}
+  .only-pill b{font-size:11px;padding:4px 9px}
+}
 </style>
 <!-- Microsoft Clarity (heatmaps + session recordings) -->
 <script type="text/javascript">
@@ -488,7 +514,7 @@ section{padding:80px 0}
   <!-- HERO: headline, video, CTA. On phones the video is on the first screen. -->
   <section class="hero">
     <div class="wrap">
-      <span class="kicker">For Indian SaaS founders only · ₹99 AI audit</span>
+      <span class="only-pill"><b>SaaS startups only</b>₹99 AI audit for Indian founders</span>
       <h1>Buyers ask ChatGPT which software to use. <span class="hl">Does it name yours?</span></h1>
 
       <div class="video" id="video" aria-label="Video: how AI decides which SaaS tools to recommend"></div>
@@ -517,6 +543,33 @@ section{padding:80px 0}
         <span class="eng"><svg aria-hidden="true"><use href="#i-perplexity"/></svg><span class="eng__n">Perplexity</span><span class="eng__ok" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-check"/></svg></span></span>
         <span class="eng"><svg aria-hidden="true"><use href="#i-claude"/></svg><span class="eng__n">Claude</span><span class="eng__ok" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-check"/></svg></span></span>
         <span class="eng"><svg aria-hidden="true"><use href="#i-google"/></svg><span class="eng__n"><span class="g">Google </span>AI Mode</span><span class="eng__ok" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-check"/></svg></span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAAS ONLY -->
+  <section class="only" aria-labelledby="onlyH">
+    <div class="wrap">
+      <div class="only__box">
+        <div>
+          <p class="only__k">Who this is for</p>
+          <h2 class="only__h" id="onlyH">We work <span>only with SaaS startups.</span></h2>
+          <p class="only__p">One kind of business, one kind of buyer journey. That focus is why the audit is sharp, and why we say no to everyone else.</p>
+        </div>
+        <div class="only__lists">
+          <div class="only__row" aria-label="Who we work with">
+            <span class="only__chip only__chip--yes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>B2B SaaS</span>
+            <span class="only__chip only__chip--yes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI SaaS</span>
+            <span class="only__chip only__chip--yes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Vertical SaaS</span>
+            <span class="only__chip only__chip--yes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Dev tools</span>
+          </div>
+          <div class="only__row" aria-label="Who we don't work with">
+            <span class="only__chip only__chip--no"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Agencies</span>
+            <span class="only__chip only__chip--no"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>E-commerce</span>
+            <span class="only__chip only__chip--no"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Local business</span>
+            <span class="only__chip only__chip--no"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Service firms</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -729,6 +782,7 @@ section{padding:80px 0}
           </div>
           <div class="hp" aria-hidden="true"><label for="company_fax">Leave this empty</label><input id="company_fax" name="company_fax" type="text" tabindex="-1" autocomplete="off"></div>
 
+          <p class="form__only"><b>SaaS startups only.</b> Not a SaaS company? Please don't order, this audit isn't built for you.</p>
           <button class="btn btn--accent" type="submit" id="payBtn"><span id="payLabel">Continue to pay ₹99</span> <span class="arr" aria-hidden="true">→</span></button>
           <p class="err" id="formErr" role="alert"></p>
           <p class="pay"><span class="pay-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure payment</span>
